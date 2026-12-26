@@ -1,0 +1,6 @@
+{
+  "name": "Mintbloom Dental",
+  "description": "A calm, modern dental studio: check-ups, whitening, clear aligners, implants and kids' dentistry, with clear prices and same-week appointments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

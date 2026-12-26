@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ctrl+Data+Grow — Bridging Campus Talent &amp; Industry Leaders</title>
+    <meta
+      name="description"
+      content="Connecting technical colleges, universities, and student chapters across Visakhapatnam, Hyderabad, and Bengaluru with verified senior industry leaders for talks, workshops, labs, and hackathons."
+    />
+    <meta
+      property="og:title"
+      content="Ctrl+Data+Grow — Bridging Campus Talent & Industry Leaders"
+    />
+    <meta
+      property="og:description"
+      content="Connecting technical colleges, universities, and student chapters across Visakhapatnam, Hyderabad, and Bengaluru with verified senior industry leaders for talks, workshops, labs, and hackathons."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        var d = document.documentElement,
+          t = null;
+        try {
+          t = localStorage.getItem('cdg-theme');
+        } catch (e) {}
+        d.dataset.theme = t || 'mint';
+      })();
+    </script>
+    <script>
+      (function () {
+        var d = document.documentElement;
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          d.classList.add('motion');
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Instrument+Serif:ital@0;1&display=swap"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -75,6 +75,11 @@ export function Footer({ onNavigate }: FooterProps) {
               <h3>Hubs &amp; pages</h3>
               <ul>
                 <li>
+                  <a href="/planner" onClick={(e) => handleLinkClick(e, '/planner')}>
+                    Session Planner
+                  </a>
+                </li>
+                <li>
                   <a href="/books" onClick={(e) => handleLinkClick(e, '/books')}>
                     Book Hub
                   </a>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FAQS, FAST_RESPONSE_ITEMS } from '../data/cdg';
 import { parseInternalHref, type RoutePath } from '../utils/cdg';
+import { ContactSection } from './ContactSection';
 
 interface FaqEmergencyBookProps {
   onNavigate: (path: RoutePath, hash?: string) => void;
@@ -271,51 +272,72 @@ export function FaqEmergencyBook({ onNavigate }: FaqEmergencyBookProps) {
       </section>
 
       <section id="plan" className="sec" style={{ paddingTop: 0 }}>
-        <div className="wrap cdg-contact-grid" data-reveal="stagger">
-          <article className="cdg-gated" style={{ gridTemplateColumns: 'minmax(0,1fr)' }}>
-            <div>
-              <p className="eyebrow">Session planner · Gate G3</p>
+        <div className="wrap">
+          <div className="cdg-g3-banner" data-reveal>
+            <div className="cdg-g3-banner__main">
+              <p className="eyebrow">Campus session planner · Gate G3</p>
               <h2 className="h2" style={{ marginTop: 10 }}>
-                Campus session <em>planner</em>
+                Plan in <em>Month</em>, Schedule, or 3D
               </h2>
               <p className="lead" style={{ marginTop: 14 }}>
-                Reserved for your preferred planner layout and workflow. Share your
-                reference design when you are ready to build it out.
+                Browse open dates on a scalloped calendar board, view multi-day workshops
+                and hackathons chronologically, upload a syllabus PDF/DOCX/XLSX/PPTX to
+                pre-fill a session, or explore the interactive 3D Campus Studio.
               </p>
+              <div className="cdg-g3-banner__actions">
+                <a
+                  className="btn"
+                  href="/planner"
+                  onClick={(e) => handleLinkClick(e, '/planner')}
+                >
+                  Open Session Planner
+                  <span className="btn__ic">
+                    <svg aria-hidden="true">
+                      <use href="#i-arrow" />
+                    </svg>
+                  </span>
+                </a>
+                <a
+                  className="btn btn--ghost"
+                  href="/planner#3d"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/planner', '3d');
+                  }}
+                >
+                  Launch 3D Studio
+                  <span className="btn__ic">
+                    <svg aria-hidden="true">
+                      <use href="#i-arrow" />
+                    </svg>
+                  </span>
+                </a>
+              </div>
             </div>
-            <div className="cdg-gated__meta">
-              <strong>Awaiting your planner specification</strong>
-              <span>
-                No synthetic booking dates, emails, or mock submissions are active here
-                until your target planner experience is confirmed.
-              </span>
-            </div>
-          </article>
 
-          <article
-            id="contact"
-            className="cdg-gated"
-            style={{ gridTemplateColumns: 'minmax(0,1fr)' }}
-          >
-            <div>
-              <p className="eyebrow">Organization contact · Gate G4</p>
-              <h2 className="h2" style={{ marginTop: 10 }}>
-                Direct <em>contact</em> &amp; backend
-              </h2>
-              <p className="lead" style={{ marginTop: 14 }}>
-                Active hubs: <strong>Visakhapatnam · Hyderabad · Bengaluru</strong>.
-                Official phone, email, and submission backend will be wired once you share
-                your design.
-              </p>
+            <div className="cdg-g3-preview" aria-hidden="true">
+              <div className="cdg-g3-preview__top">
+                <span>December <em>2026</em></span>
+                <span className="mono">3 views · Month / Schedule / 3D</span>
+              </div>
+              <div className="cdg-g3-preview__scallop" />
+              <div className="cdg-g3-preview__grid">
+                <div className="cdg-g3-preview__cell">14<b>AI Sprint</b></div>
+                <div className="cdg-g3-preview__cell is-span">15–16<b>Agentic AI Lab</b></div>
+                <div className="cdg-g3-preview__cell is-talks">21–22<b>Arch Lab</b></div>
+                <div className="cdg-g3-preview__cell is-today">26<small>Today</small></div>
+              </div>
+              <div className="cdg-g3-preview__foot">
+                <span><i className="cdg-dot cdg-dot--open" /> Open</span>
+                <span><i className="cdg-dot cdg-dot--talks" /> In talks</span>
+                <span><i className="cdg-dot cdg-dot--confirmed" /> Confirmed</span>
+              </div>
             </div>
-            <div className="cdg-gated__meta">
-              <strong>Awaiting your contact &amp; persistence choice</strong>
-              <span>
-                No placeholder addresses, phone numbers, or database provisioning have
-                been added prematurely.
-              </span>
-            </div>
-          </article>
+          </div>
+
+          <div id="contact" style={{ marginTop: 'clamp(44px, 6vw, 84px)' }} data-reveal>
+            <ContactSection />
+          </div>
         </div>
       </section>
     </>

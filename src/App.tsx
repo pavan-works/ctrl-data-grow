@@ -10,6 +10,7 @@ import { ResultsAndTeam } from './components/ResultsAndTeam';
 import { ReviewsAndPricing } from './components/ReviewsAndPricing';
 import { FaqEmergencyBook } from './components/FaqEmergencyBook';
 import { HubPage } from './components/HubPages';
+import { SessionPlannerPage } from './components/SessionPlannerPage';
 import { Footer } from './components/Footer';
 import { useCdgMotion } from './hooks/useCdgMotion';
 import { normalizeRoute, ROUTE_META, type RoutePath } from './utils/cdg';
@@ -18,23 +19,53 @@ export default function App() {
   const [route, setRoute] = useState<RoutePath>(() =>
     normalizeRoute(window.location.pathname),
   );
+  const [plannerInitialMode, setPlannerInitialMode] = useState<'month' | 'schedule' | '3d'>(() =>
+    window.location.hash === '#3d' ? '3d' : 'month',
+  );
 
   useCdgMotion(route);
 
   useEffect(() => {
+    const rawPath = window.location.pathname;
+    const normalized = normalizeRoute(rawPath);
+    if (rawPath !== normalized && !(rawPath === `${normalized}/` && normalized !== '/')) {
+      window.history.replaceState({}, '', `${normalized}${window.location.hash}`);
+    }
+    const initialHash = window.location.hash.slice(1);
+    if (normalized === '/' && initialHash) {
+      window.setTimeout(() => {
+        const el = document.getElementById(initialHash);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 140);
+    }
+  }, []);
+
+  useEffect(() => {
     const meta = ROUTE_META[route];
     document.title = meta.title;
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', meta.description);
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', meta.title);
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', meta.description);
+    const setMeta = (selector: string, attr: string, value: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute(attr, value);
+    };
+    setMeta('meta[name="description"]', 'content', meta.description);
+    setMeta('meta[property="og:title"]', 'content', meta.title);
+    setMeta('meta[property="og:description"]', 'content', meta.description);
+    setMeta('meta[name="twitter:title"]', 'content', meta.title);
+    setMeta('meta[name="twitter:description"]', 'content', meta.description);
+    setMeta('link[rel="canonical"]', 'href', meta.canonical);
   }, [route]);
 
   useEffect(() => {
     const onPopState = () => {
-      setRoute(normalizeRoute(window.location.pathname));
+      const rawPath = window.location.pathname;
+      const next = normalizeRoute(rawPath);
+      if (rawPath !== next && !(rawPath === `${next}/` && next !== '/')) {
+        window.history.replaceState({}, '', `${next}${window.location.hash}`);
+      }
+      if (next === '/planner') {
+        setPlannerInitialMode(window.location.hash === '#3d' ? '3d' : 'month');
+      }
+      setRoute(next);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -49,12 +80,16 @@ export default function App() {
         window.history.pushState({}, '', targetUrl);
       }
 
+      if (path === '/planner') {
+        setPlannerInitialMode(hash === '3d' ? '3d' : 'month');
+      }
+
       if (!sameRoute) {
         setRoute(path);
       }
 
       window.setTimeout(() => {
-        if (hash) {
+        if (path === '/' && hash) {
           const el = document.getElementById(hash);
           if (el) {
             el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -82,10 +117,16 @@ export default function App() {
           <ReviewsAndPricing onNavigate={navigate} />
           <FaqEmergencyBook onNavigate={navigate} />
         </main>
+      ) : route === '/planner' ? (
+        <SessionPlannerPage
+          key={plannerInitialMode}
+          onNavigate={navigate}
+          initialMode={plannerInitialMode}
+        />
       ) : (
         <HubPage route={route} onNavigate={navigate} />
       )}
-      <Footer onNavigate={navigate} />
+      {route === '/' && <Footer onNavigate={navigate} />}
     </>
   );
 }

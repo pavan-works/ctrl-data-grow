@@ -14,10 +14,11 @@ export function isValidTheme(value: string | null | undefined): value is ThemeKe
   return Boolean(value && THEME_ORDER.includes(value as ThemeKey));
 }
 
-export type RoutePath = '/' | '/books' | '/resources' | '/campus-highlights';
+export type RoutePath = '/' | '/planner' | '/books' | '/resources' | '/campus-highlights';
 
 export const ROUTE_LIST: RoutePath[] = [
   '/',
+  '/planner',
   '/books',
   '/resources',
   '/campus-highlights',
@@ -26,6 +27,7 @@ export const ROUTE_LIST: RoutePath[] = [
 export interface RouteMeta {
   title: string;
   description: string;
+  canonical: string;
 }
 
 export const ROUTE_META: Record<RoutePath, RouteMeta> = {
@@ -33,21 +35,31 @@ export const ROUTE_META: Record<RoutePath, RouteMeta> = {
     title: 'Ctrl+Data+Grow — Bridging Campus Talent & Industry Leaders',
     description:
       'Connecting technical colleges, universities, and student chapters across Visakhapatnam, Hyderabad, and Bengaluru with verified senior industry leaders for talks, workshops, labs, and hackathons.',
+    canonical: 'https://ctrldatagrow.in/',
+  },
+  '/planner': {
+    title: 'Campus Session Planner & 3D Studio — Ctrl+Data+Grow',
+    description:
+      'Interactive Month, Schedule, and 3D Campus Session Planner to schedule guest lectures, architecture labs, workshops, and hackathons with Ctrl+Data+Grow.',
+    canonical: 'https://ctrldatagrow.in/planner',
   },
   '/books': {
     title: 'Student Knowledge & Book Hub — Ctrl+Data+Grow',
     description:
       'Curated technical books, foundational reading tracks, and micro-resources recommended for engineering students by Ctrl+Data+Grow.',
+    canonical: 'https://ctrldatagrow.in/books',
   },
   '/resources': {
     title: 'Resources & Articles — Ctrl+Data+Grow',
     description:
       'Insights, guides, and practical playbooks for students, student chapters, and academic institutions building industry readiness.',
+    canonical: 'https://ctrldatagrow.in/resources',
   },
   '/campus-highlights': {
     title: 'College Visit Highlights — Ctrl+Data+Grow',
     description:
       'Institutional milestones, guest talks, interactive workshops, and campus collaborations across Visakhapatnam, Hyderabad, and Bengaluru.',
+    canonical: 'https://ctrldatagrow.in/campus-highlights',
   },
 };
 

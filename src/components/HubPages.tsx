@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { HUB_BOOKS, HUB_CAMPUS_VISITS, HUB_RESOURCES } from '../data/hubs';
 import { filterByQueryAndTag, type RoutePath } from '../utils/cdg';
+import { DocAnalyzerPanel } from './DocAnalyzerPanel';
+import { SemanticSearchBar, type SemanticMatch } from './SemanticSearchBar';
 
 interface HubPageProps {
-  route: Exclude<RoutePath, '/'>;
+  route: Exclude<RoutePath, '/' | '/planner'>;
   onNavigate: (path: RoutePath, hash?: string) => void;
 }
 
@@ -11,17 +14,49 @@ export function HubPage({ route, onNavigate }: HubPageProps) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('All');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [semanticMatches, setSemanticMatches] = useState<SemanticMatch[] | null>(null);
 
   useEffect(() => {
     setQuery('');
     setFilter('All');
     setSelectedId(null);
+    setSemanticMatches(null);
   }, [route]);
+
+  const scoreMap = useMemo(() => {
+    const map = new Map<string, number>();
+    semanticMatches?.forEach((m) => map.set(m.id, m.percent));
+    return map;
+  }, [semanticMatches]);
+
+  const searchableItems = useMemo(() => {
+    if (route === '/books') {
+      return HUB_BOOKS.map((b) => ({
+        id: b.id,
+        text: `${b.title}. ${b.category} (${b.level}). ${b.summary}. Tags: ${b.tags.join(', ')}`,
+      }));
+    }
+    if (route === '/resources') {
+      return HUB_RESOURCES.map((r) => ({
+        id: r.id,
+        text: `${r.title}. ${r.category} for ${r.audience}. ${r.summary}. ${r.body.join(' ')} Tags: ${r.tags.join(', ')}`,
+      }));
+    }
+    return HUB_CAMPUS_VISITS.map((v) => ({
+      id: v.id,
+      text: `${v.title}. ${v.city} hub, ${v.format}. ${v.summary}. Tags: ${v.tags.join(', ')}`,
+    }));
+  }, [route]);
+
+  const rankSort = <T extends { id: string }>(items: T[]): T[] => {
+    if (!semanticMatches) return items;
+    return [...items].sort((a, b) => (scoreMap.get(b.id) ?? -1) - (scoreMap.get(a.id) ?? -1));
+  };
 
   const config = useMemo(() => {
     if (route === '/books') {
       const categories = ['All', ...Array.from(new Set(HUB_BOOKS.map((b) => b.category)))];
-      const filtered = filterByQueryAndTag(HUB_BOOKS, query, filter, 'category');
+      const filtered = rankSort(filterByQueryAndTag(HUB_BOOKS, query, filter, 'category'));
       return {
         eyebrow: 'Knowledge Hub',
         titleMain: 'Student Knowledge &',
@@ -35,7 +70,7 @@ export function HubPage({ route, onNavigate }: HubPageProps) {
     }
     if (route === '/resources') {
       const categories = ['All', ...Array.from(new Set(HUB_RESOURCES.map((r) => r.category)))];
-      const filtered = filterByQueryAndTag(HUB_RESOURCES, query, filter, 'category');
+      const filtered = rankSort(filterByQueryAndTag(HUB_RESOURCES, query, filter, 'category'));
       return {
         eyebrow: 'Editorial Hub',
         titleMain: 'Resources &',
@@ -48,7 +83,7 @@ export function HubPage({ route, onNavigate }: HubPageProps) {
       };
     }
     const cities = ['All', ...Array.from(new Set(HUB_CAMPUS_VISITS.map((v) => v.city)))];
-    const filtered = filterByQueryAndTag(HUB_CAMPUS_VISITS, query, filter, 'city');
+    const filtered = rankSort(filterByQueryAndTag(HUB_CAMPUS_VISITS, query, filter, 'city'));
     return {
       eyebrow: 'Institutional Milestones',
       titleMain: 'College Visit',
@@ -59,7 +94,7 @@ export function HubPage({ route, onNavigate }: HubPageProps) {
       filtered,
       mode: 'visits' as const,
     };
-  }, [route, query, filter]);
+  }, [route, query, filter, semanticMatches]);
 
   const selectedBook =
     config.mode === 'books' ? HUB_BOOKS.find((b) => b.id === selectedId) || null : null;
@@ -75,6 +110,7 @@ export function HubPage({ route, onNavigate }: HubPageProps) {
   const resetFilters = () => {
     setQuery('');
     setFilter('All');
+    setSemanticMatches(null);
   };
 
   return (
@@ -90,21 +126,18 @@ export function HubPage({ route, onNavigate }: HubPageProps) {
             <button
               type="button"
               className="btn btn--ghost"
+              style={{ gap: 8, paddingLeft: 18, paddingRight: 22 }}
               onClick={() => onNavigate('/')}
             >
+              <ArrowLeft size={16} aria-hidden="true" />
               Back to home
-              <span className="btn__ic">
-                <svg aria-hidden="true">
-                  <use href="#i-arrow" />
-                </svg>
-              </span>
             </button>
             <button
               type="button"
               className="btn"
-              onClick={() => onNavigate('/', 'plan')}
+              onClick={() => onNavigate('/planner')}
             >
-              Plan a session
+              Open Session Planner
               <span className="btn__ic">
                 <svg aria-hidden="true">
                   <use href="#i-arrow" />
@@ -113,6 +146,19 @@ export function HubPage({ route, onNavigate }: HubPageProps) {
             </button>
           </div>
         </div>
+
+        {/* Semantic & Multimodal Smart Match */}
+        <SemanticSearchBar
+          items={searchableItems}
+          onMatches={setSemanticMatches}
+          placeholder={
+            route === '/books'
+              ? 'Smart Match books (e.g., "distributed database scaling and SQL tuning")'
+              : route === '/resources'
+                ? 'Smart Match guides (e.g., "how to run a weekend campus hackathon")'
+                : 'Smart Match campus highlights by topic, format, or reference photo'
+          }
+        />
 
         <div className="cdg-hub-toolbar">
           <div className="cdg-hub-filters" role="group" aria-label="Filter items">
@@ -157,6 +203,9 @@ export function HubPage({ route, onNavigate }: HubPageProps) {
                 <article key={item.id} className="cdg-hub-item">
                   <p className="cdg-hub-item__meta mono">
                     {item.category} · {item.level} · {item.status}
+                    {scoreMap.has(item.id) && (
+                      <span className="cdg-match-score">{scoreMap.get(item.id)}% match</span>
+                    )}
                   </p>
                   <h3>{item.title}</h3>
                   <p>{item.summary}</p>
@@ -182,6 +231,9 @@ export function HubPage({ route, onNavigate }: HubPageProps) {
                 <article key={item.id} className="cdg-hub-item">
                   <p className="cdg-hub-item__meta mono">
                     {item.category} · {item.audience}
+                    {scoreMap.has(item.id) && (
+                      <span className="cdg-match-score">{scoreMap.get(item.id)}% match</span>
+                    )}
                   </p>
                   <h3>{item.title}</h3>
                   <p>{item.summary}</p>
@@ -207,6 +259,9 @@ export function HubPage({ route, onNavigate }: HubPageProps) {
                 <article key={item.id} className="cdg-hub-item">
                   <p className="cdg-hub-item__meta mono">
                     {item.city} · {item.format}
+                    {scoreMap.has(item.id) && (
+                      <span className="cdg-match-score">{scoreMap.get(item.id)}% match</span>
+                    )}
                   </p>
                   <h3>{item.title}</h3>
                   <p>{item.summary}</p>
@@ -272,6 +327,13 @@ export function HubPage({ route, onNavigate }: HubPageProps) {
             </p>
             <p>{selectedVisit.summary}</p>
           </article>
+        )}
+
+        {/* Document & File Analyzer inside Resources Hub */}
+        {route === '/resources' && (
+          <div style={{ marginTop: 48 }}>
+            <DocAnalyzerPanel compact />
+          </div>
         )}
       </div>
     </main>

@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { FAQS, FAST_RESPONSE_ITEMS } from '../data/cdg';
+import { CDG_CONTACT } from '../data/contact';
 import { parseInternalHref, type RoutePath } from '../utils/cdg';
 import { ContactSection } from './ContactSection';
+import { FaqInsightIllustration } from './ScholarMotifs';
 
 interface FaqEmergencyBookProps {
   onNavigate: (path: RoutePath, hash?: string) => void;
@@ -30,141 +32,7 @@ export function FaqEmergencyBook({ onNavigate }: FaqEmergencyBookProps) {
       <section id="faq" className="sec" style={{ paddingTop: 0 }}>
         <div className="wrap faq__in">
           <div className="faq__head">
-            <svg className="faq-chat" viewBox="0 0 360 200" aria-hidden="true">
-              <g className="chat-q">
-                <path
-                  d="M32 18h150a22 22 0 0 1 22 22v20a22 22 0 0 1-22 22H44l-16 12 4-13a22 22 0 0 1-12-21V40a22 22 0 0 1 22-22Z"
-                  style={{ fill: 'var(--paper)', stroke: 'var(--line)' }}
-                  strokeWidth="1.5"
-                />
-                <circle cx="52" cy="50" r="16" style={{ fill: 'var(--coral)' }} />
-                <path
-                  d="M47 45.5a5.3 5.3 0 1 1 7.6 4.8c-1.6.8-2.6 1.8-2.6 3.6"
-                  fill="none"
-                  stroke="#fff"
-                  strokeWidth="2.6"
-                  strokeLinecap="round"
-                />
-                <circle cx="52" cy="58.6" r="1.7" fill="#fff" />
-                <rect
-                  x="78"
-                  y="40"
-                  width="98"
-                  height="8"
-                  rx="4"
-                  style={{ fill: 'var(--line)' }}
-                />
-                <rect
-                  x="78"
-                  y="54"
-                  width="66"
-                  height="8"
-                  rx="4"
-                  style={{ fill: 'var(--line)' }}
-                />
-              </g>
-              <g className="chat-type">
-                <rect
-                  x="248"
-                  y="104"
-                  width="84"
-                  height="38"
-                  rx="19"
-                  style={{ fill: 'var(--mint)' }}
-                />
-                <circle
-                  className="chat-dot"
-                  cx="274"
-                  cy="123"
-                  r="4.5"
-                  style={{ fill: 'var(--accent-ink)' }}
-                />
-                <circle
-                  className="chat-dot"
-                  cx="290"
-                  cy="123"
-                  r="4.5"
-                  style={{ fill: 'var(--accent-ink)' }}
-                />
-                <circle
-                  className="chat-dot"
-                  cx="306"
-                  cy="123"
-                  r="4.5"
-                  style={{ fill: 'var(--accent-ink)' }}
-                />
-              </g>
-              <g className="chat-a">
-                <path
-                  d="M150 98h166a22 22 0 0 1 22 22v24a22 22 0 0 1-12 19.6l4 14.4-17-12H150a22 22 0 0 1-22-22v-24a22 22 0 0 1 22-22Z"
-                  style={{ fill: 'var(--teal)' }}
-                />
-                <circle cx="160" cy="131" r="14" style={{ fill: 'var(--hi)' }} />
-                <path
-                  d="m153.5 131.5 4.5 4.3 8.5-9"
-                  fill="none"
-                  style={{ stroke: 'var(--teal)' }}
-                  strokeWidth="2.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <rect
-                  className="chat-line"
-                  x="186"
-                  y="118"
-                  width="128"
-                  height="8"
-                  rx="4"
-                  style={{ fill: 'var(--on-teal)' }}
-                  opacity=".85"
-                />
-                <rect
-                  className="chat-line"
-                  x="186"
-                  y="132"
-                  width="104"
-                  height="8"
-                  rx="4"
-                  style={{ fill: 'var(--on-teal)' }}
-                  opacity=".55"
-                />
-                <rect
-                  className="chat-line"
-                  x="186"
-                  y="146"
-                  width="72"
-                  height="8"
-                  rx="4"
-                  style={{ fill: 'var(--on-teal)' }}
-                  opacity=".35"
-                />
-              </g>
-              <text
-                className="chat-qm chat-qm--1"
-                x="222"
-                y="40"
-                style={{ fill: 'var(--coral)' }}
-              >
-                ?
-              </text>
-              <text
-                className="chat-qm chat-qm--2"
-                x="12"
-                y="150"
-                style={{ fill: 'var(--accent-ink)' }}
-              >
-                ?
-              </text>
-              <use
-                className="chat-spark"
-                href="#i-spark"
-                x="96"
-                y="150"
-                width="18"
-                height="18"
-                style={{ color: 'var(--butter)' }}
-              />
-            </svg>
+            <FaqInsightIllustration />
             <p className="eyebrow">Training &amp; collaboration FAQ</p>
             <h2 className="h2" data-split>
               Questions, <em>answered</em>
@@ -176,8 +44,8 @@ export function FaqEmergencyBook({ onNavigate }: FaqEmergencyBookProps) {
             <div className="faq__row" data-reveal>
               <a
                 className="ask"
-                href="#plan"
-                onClick={(e) => handleLinkClick(e, '#plan')}
+                href="#contact"
+                onClick={(e) => handleLinkClick(e, '#contact')}
               >
                 <span
                   className="cdg-monogram__circle"
@@ -188,7 +56,7 @@ export function FaqEmergencyBook({ onNavigate }: FaqEmergencyBookProps) {
                 </span>
                 <span>
                   <b>Need a custom session?</b>
-                  <span>Coordinator contact details pending</span>
+                  <span>{CDG_CONTACT.email}</span>
                 </span>
               </a>
             </div>
@@ -242,8 +110,8 @@ export function FaqEmergencyBook({ onNavigate }: FaqEmergencyBookProps) {
             </div>
             <a
               className="btn"
-              href="#plan"
-              onClick={(e) => handleLinkClick(e, '#plan')}
+              href="/planner"
+              onClick={(e) => handleLinkClick(e, '/planner')}
             >
               Plan a campus session
               <span className="btn__ic">
@@ -280,7 +148,7 @@ export function FaqEmergencyBook({ onNavigate }: FaqEmergencyBookProps) {
                 Plan in <em>Month</em>, Schedule, or 3D
               </h2>
               <p className="lead" style={{ marginTop: 14 }}>
-                Browse open dates on a scalloped calendar board, view multi-day workshops
+                Browse open dates on an architectural calendar board, view multi-day workshops
                 and hackathons chronologically, upload a syllabus PDF/DOCX/XLSX/PPTX to
                 pre-fill a session, or explore the interactive 3D Campus Studio.
               </p>

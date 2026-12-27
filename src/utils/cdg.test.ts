@@ -57,7 +57,8 @@ test('ROUTE_META provides unique titles, descriptions, and canonical URLs per ro
   for (const route of ROUTE_LIST) {
     const meta = ROUTE_META[route];
     assert.ok(meta.title.includes('Ctrl+Data+Grow'));
-    assert.ok(meta.description.length > 40);
+    assert.ok(meta.title.length >= 30 && meta.title.length <= 60, `Title length out of range: ${route} (${meta.title.length})`);
+    assert.ok(meta.description.length >= 120 && meta.description.length <= 160, `Description length out of range: ${route} (${meta.description.length})`);
     assert.ok(meta.canonical.startsWith('https://ctrldatagrow.in/'));
     titles.add(meta.title);
     descriptions.add(meta.description);

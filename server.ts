@@ -4,6 +4,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { GoogleGenAI } from '@google/genai';
+import { extractGroundingFromInteraction } from './src/utils/research.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -378,6 +379,70 @@ async function startServer() {
         ok: true,
         model: 'gemini-embedding-2',
         matches,
+      });
+    } catch (err) {
+      const mapped = mapGeminiError(err);
+      res.status(mapped.status).json({ error: mapped.message });
+    }
+  });
+
+  // Live Google Search grounding using gemini-helium via Interactions API.
+  app.post('/api/research/search', async (req: Request, res: Response) => {
+    const ai = getAiClient();
+    if (!ai) {
+      res.status(503).json({
+        error:
+          'Gemini API key is not configured on the server. Add GEMINI_API_KEY in Settings > Secrets to enable live Google Search research.',
+      });
+      return;
+    }
+
+    const body = (req.body || {}) as Record<string, unknown>;
+    const query = typeof body.query === 'string' ? body.query.trim().slice(0, 400) : '';
+    const hub = typeof body.hub === 'string' ? body.hub.trim().slice(0, 60) : 'All hubs';
+
+    if (query.length < 3) {
+      res.status(400).json({
+        error: 'Enter a topic or question (at least 3 characters) to search live web sources.',
+      });
+      return;
+    }
+
+    const hubContext =
+      hub && hub !== 'All hubs'
+        ? `Focus especially on context relevant to engineering colleges and tech ecosystems in or around ${hub}, India when applicable.`
+        : 'Focus on engineering education, student chapters, and industry readiness across India (especially Visakhapatnam, Hyderabad, and Bengaluru) when applicable.';
+
+    const prompt = [
+      `Research the following topic for Ctrl+Data+Grow (a campus-to-industry engineering education initiative): "${query}".`,
+      hubContext,
+      'Provide a concise, factual, up-to-date brief in 3-5 short paragraphs (plain text, no markdown tables or raw hashtags). Highlight practical workshop topics, verified recent trends, and concrete takeaways a faculty coordinator or student chapter can act on.',
+    ].join('\n\n');
+
+    try {
+      const interaction = await ai.interactions.create({
+        model: 'gemini-helium',
+        input: prompt,
+        tools: [{ type: 'google_search' }],
+        store: false,
+      });
+
+      const grounded = extractGroundingFromInteraction(interaction);
+      if (!grounded.answer) {
+        res.status(502).json({
+          error: 'Google Search grounding returned an empty response. Please try a narrower query.',
+        });
+        return;
+      }
+
+      res.json({
+        ok: true,
+        model: 'gemini-helium',
+        query,
+        hub,
+        answer: grounded.answer,
+        sources: grounded.sources,
+        searchQueries: grounded.searchQueries,
       });
     } catch (err) {
       const mapped = mapGeminiError(err);

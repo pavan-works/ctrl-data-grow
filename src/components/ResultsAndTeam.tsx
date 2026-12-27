@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { MENTORS, WAIT_SPARK_HEIGHTS } from '../data/cdg';
+import { MentorDomainWatermark } from './ScholarMotifs';
 
 export function ResultsAndTeam() {
   return (
@@ -99,8 +100,8 @@ export function ResultsAndTeam() {
                 </p>
               </div>
               <p className="emos" data-emos aria-hidden="true">
-                {['#e-smile', '#e-love', '#e-laugh', '#e-smile'].map((id, i) => (
-                  <span key={i} className="emo" aria-hidden="true">
+                {['#e-book', '#e-bulb', '#e-node', '#e-cap'].map((id) => (
+                  <span key={id} className="emo" aria-hidden="true">
                     <svg>
                       <use href={id} />
                     </svg>
@@ -155,6 +156,18 @@ export function ResultsAndTeam() {
           <div className="rope" data-rope aria-hidden="true">
             <svg></svg>
           </div>
+          <div className="cdg-mentors-mobile-crest" aria-hidden="true">
+            <span className="cdg-brain-badge">
+              <img
+                src="/assets/aistudio/image_9cb3b229.png"
+                alt=""
+                width={76}
+                height={77}
+                loading="lazy"
+              />
+            </span>
+            <span>Mentorship &amp; open ideas</span>
+          </div>
           <ul className="badges">
             {MENTORS.map((m) => (
               <li
@@ -178,6 +191,7 @@ export function ResultsAndTeam() {
                     </div>
                     <figure className="badge__photo">
                       <div className="cdg-monogram">
+                        <MentorDomainWatermark id={m.id} />
                         <span className="cdg-monogram__circle">{m.monogram}</span>
                         <span className="cdg-monogram__hint">Photo pending</span>
                       </div>

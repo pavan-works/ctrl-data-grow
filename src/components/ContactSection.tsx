@@ -158,9 +158,15 @@ export function ContactSection() {
               onChange={(e) => setFirstName(e.target.value)}
               placeholder=" "
               required
+              aria-invalid={Boolean(errors.firstName)}
+              aria-describedby={errors.firstName ? 'c-first-err' : undefined}
             />
             <label htmlFor="c-first">First name *</label>
-            {errors.firstName && <span className="cdg-field-err">{errors.firstName}</span>}
+            {errors.firstName && (
+              <span id="c-first-err" className="cdg-field-err" role="alert">
+                {errors.firstName}
+              </span>
+            )}
           </div>
           <div className={`cdg-fl${lastName ? ' has-val' : ''}`}>
             <input
@@ -171,9 +177,15 @@ export function ContactSection() {
               onChange={(e) => setLastName(e.target.value)}
               placeholder=" "
               required
+              aria-invalid={Boolean(errors.lastName)}
+              aria-describedby={errors.lastName ? 'c-last-err' : undefined}
             />
             <label htmlFor="c-last">Last name *</label>
-            {errors.lastName && <span className="cdg-field-err">{errors.lastName}</span>}
+            {errors.lastName && (
+              <span id="c-last-err" className="cdg-field-err" role="alert">
+                {errors.lastName}
+              </span>
+            )}
           </div>
         </div>
 
@@ -187,9 +199,15 @@ export function ContactSection() {
               onChange={(e) => setContact(e.target.value)}
               placeholder=" "
               required
+              aria-invalid={Boolean(errors.contact)}
+              aria-describedby={errors.contact ? 'c-contact-err' : undefined}
             />
             <label htmlFor="c-contact">Email or phone *</label>
-            {errors.contact && <span className="cdg-field-err">{errors.contact}</span>}
+            {errors.contact && (
+              <span id="c-contact-err" className="cdg-field-err" role="alert">
+                {errors.contact}
+              </span>
+            )}
           </div>
           <div className={`cdg-fl${organization ? ' has-val' : ''}`}>
             <input
@@ -247,10 +265,18 @@ export function ContactSection() {
             onChange={(e) => setMessage(e.target.value)}
             placeholder=" "
             required
+            aria-invalid={Boolean(errors.message)}
+            aria-describedby={errors.message ? 'c-msg-err' : undefined}
           />
           <label htmlFor="c-msg">How can we collaborate? *</label>
           <div className="cdg-pf-count">
-            <span>{errors.message && <span className="cdg-field-err">{errors.message}</span>}</span>
+            <span>
+              {errors.message && (
+                <span id="c-msg-err" className="cdg-field-err" role="alert">
+                  {errors.message}
+                </span>
+              )}
+            </span>
             <small className="mono">{message.length} / 280</small>
           </div>
         </div>
@@ -260,10 +286,16 @@ export function ContactSection() {
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
+            aria-invalid={Boolean(errors.consent)}
+            aria-describedby={errors.consent ? 'c-consent-err' : undefined}
           />
           <span>I agree to let Ctrl+Data+Grow reply to this enquiry.</span>
         </label>
-        {errors.consent && <span className="cdg-field-err">{errors.consent}</span>}
+        {errors.consent && (
+          <span id="c-consent-err" className="cdg-field-err" role="alert">
+            {errors.consent}
+          </span>
+        )}
 
         <div className="cdg-pf-actions">
           <button type="submit" className="btn">

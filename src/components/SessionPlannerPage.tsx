@@ -14,6 +14,7 @@ import {
   Copy,
   Edit3,
   FileUp,
+  Globe,
   HelpCircle,
   LayoutGrid,
   List,
@@ -67,6 +68,7 @@ import {
 import type { RoutePath } from '../utils/cdg';
 import { CampusPlanner3D } from './CampusPlanner3D';
 import { DocAnalyzerPanel, type DocAnalysisResult } from './DocAnalyzerPanel';
+import { LiveResearchPanel } from './LiveResearchPanel';
 import { MonthYearPicker } from './MonthYearPicker';
 
 const STORAGE_KEY = 'cdg-planner-sessions-v1';
@@ -194,6 +196,7 @@ export function SessionPlannerPage({
   const [query, setQuery] = useState('');
   const [showLegend, setShowLegend] = useState(false);
   const [showAnalyzer, setShowAnalyzer] = useState(false);
+  const [showResearch, setShowResearch] = useState(false);
 
   // Single-day selection + optional consecutive multi-day range selection
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
@@ -252,7 +255,7 @@ export function SessionPlannerPage({
   useEffect(() => {
     const onKey = (ev: KeyboardEvent) => {
       if (ev.key !== 'Escape') return;
-      if (drawerOpen || showAnalyzer || pickerOpen) return;
+      if (drawerOpen || showAnalyzer || showResearch || pickerOpen) return;
       const target = ev.target as HTMLElement | null;
       if (target?.matches('input, textarea, select')) return;
       if (rangeMode || selectedRange || selectedDate || selectedSessionId) {
@@ -265,7 +268,7 @@ export function SessionPlannerPage({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [drawerOpen, showAnalyzer, pickerOpen, rangeMode, selectedRange, selectedDate, selectedSessionId]);
+  }, [drawerOpen, showAnalyzer, showResearch, pickerOpen, rangeMode, selectedRange, selectedDate, selectedSessionId]);
 
   const monthStats = useMemo(
     () => getMonthStats(sessions, cursorYear, cursorMonth),
@@ -713,6 +716,19 @@ export function SessionPlannerPage({
     setToast('Pre-filled session draft from your uploaded document.');
   };
 
+  const handleApplyResearchResult = (data: { title: string; notes: string }) => {
+    setShowResearch(false);
+    setDraftErrors({});
+    setDraft({
+      ...emptyDraft(selectedDate || ANCHOR_TODAY),
+      title: data.title,
+      domain: inferDomainKey(data.title),
+      notes: data.notes,
+    });
+    setDrawerOpen(true);
+    setToast('Pre-filled session draft from live web research.');
+  };
+
   const handleResetSamples = () => {
     setSessions(INITIAL_PREVIEW_SESSIONS);
     setCursorYear(2026);
@@ -1119,6 +1135,9 @@ export function SessionPlannerPage({
           {/* Header with Month/Year Jump Picker Popover */}
           <header className="cdg-cal-header">
             <div className="cdg-cal-title-block">
+              <h1 className="sr-only">
+                Campus Session Planner — {MONTH_NAMES[cursorMonth]} {cursorYear}
+              </h1>
               <div className="cdg-cal-month-row">
                 <div className="cdg-myp-anchor">
                   <button
@@ -1229,6 +1248,16 @@ export function SessionPlannerPage({
                   <span>3D Studio</span>
                 </button>
               </div>
+
+              <button
+                type="button"
+                className="cdg-cal-ai-btn"
+                onClick={() => setShowResearch(true)}
+                title="Search live Google sources for current engineering & campus trends"
+              >
+                <Globe size={15} />
+                <span>Live Research</span>
+              </button>
 
               <button
                 type="button"
@@ -1928,6 +1957,23 @@ export function SessionPlannerPage({
             <DocAnalyzerPanel
               onApplyToSession={handleApplyDocResult}
               onClose={() => setShowAnalyzer(false)}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Live Google Search Grounding Research Drawer */}
+      {showResearch && (
+        <div
+          className="cdg-drawer-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Live industry research"
+        >
+          <div className="cdg-drawer cdg-drawer--wide">
+            <LiveResearchPanel
+              onApplyToSession={handleApplyResearchResult}
+              onClose={() => setShowResearch(false)}
             />
           </div>
         </div>

@@ -5,6 +5,16 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Calendar, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Plus, RotateCcw } from 'lucide-react';
 import { SESSION_DOMAINS, type CampusSession } from '../data/planner';
 import { buildMonthGrid, MONTH_NAMES, sessionOverlapsDate } from '../utils/planner';
+import {
+  createArchitecturalPlaqueTexture,
+  createBrushedMetalPbrSet,
+  createContactShadowTexture,
+  createLinenBumpTexture,
+  createOakPbrSet,
+  createPaperBlockTexture,
+  createSlatePbrSet,
+  createStudioFloorPbrSet,
+} from './three/studioPbr';
 
 interface CampusPlanner3DProps {
   year: number;
@@ -21,7 +31,7 @@ interface CampusPlanner3DProps {
 type CameraPresetKey = 'overview' | 'calendar' | 'workstation' | 'beacon';
 
 const CAMERA_PRESETS: Record<CameraPresetKey, { pos: [number, number, number]; target: [number, number, number]; label: string }> = {
-  overview: { pos: [0.4, 7.2, 10.6], target: [0, 0.55, 0.15], label: 'Overview' },
+  overview: { pos: [0.35, 7.6, 11.4], target: [0, 0.45, 0.45], label: 'Overview' },
   calendar: { pos: [0, 8.8, 4.9], target: [0, 0.35, 0.2], label: 'Calendar' },
   workstation: { pos: [5.9, 3.1, 4.8], target: [4.2, 0.45, 1.3], label: 'Lab Desk' },
   beacon: { pos: [-5.8, 3.2, 4.6], target: [-4.4, 1.15, -0.5], label: 'Beacon' },
@@ -46,67 +56,7 @@ function detectSoftwareGl(): boolean {
   }
 }
 
-function createContactShadowTexture(): THREE.CanvasTexture {
-  const size = 256;
-  const c = document.createElement('canvas');
-  c.width = size;
-  c.height = size;
-  const ctx = c.getContext('2d')!;
-  const grad = ctx.createRadialGradient(size / 2, size / 2, size * 0.08, size / 2, size / 2, size * 0.48);
-  grad.addColorStop(0, 'rgba(12, 34, 46, 0.36)');
-  grad.addColorStop(0.5, 'rgba(12, 34, 46, 0.14)');
-  grad.addColorStop(1, 'rgba(12, 34, 46, 0)');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, size, size);
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
-function createPlaqueTexture(monthLabel: string, yearText: string, sessionCount: number): THREE.CanvasTexture {
-  const c = document.createElement('canvas');
-  c.width = 1024;
-  c.height = 192;
-  const ctx = c.getContext('2d')!;
-
-  ctx.fillStyle = '#0f4c6b';
-  ctx.fillRect(0, 0, c.width, c.height);
-
-  // Subtle decorative scallop border along bottom matching Chef reference
-  ctx.fillStyle = '#eaf3f8';
-  for (let x = 24; x < c.width; x += 48) {
-    ctx.beginPath();
-    ctx.arc(x, c.height, 14, Math.PI, 0, false);
-    ctx.fill();
-  }
-
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-
-  ctx.fillStyle = '#f7fbfe';
-  ctx.font = '700 58px "Segoe UI", Arial, sans-serif';
-  const monthMaxW = 390;
-  const monthWidth = Math.min(ctx.measureText(monthLabel).width, monthMaxW);
-  ctx.fillText(monthLabel, 48, 86, monthMaxW);
-
-  ctx.fillStyle = '#f4cfa0';
-  ctx.font = 'italic 700 58px "Times New Roman", Georgia, serif';
-  ctx.fillText(yearText, 48 + monthWidth + 40, 86, 180);
-
-  ctx.fillStyle = '#c5e8fa';
-  ctx.font = '600 28px "Segoe UI", Arial, sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillText(
-    `${sessionCount} session${sessionCount === 1 ? '' : 's'} scheduled`,
-    c.width - 48,
-    88,
-    310,
-  );
-
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
+// Day tile canvas texture rendered on top of extruded physical blocks.
 
 function createDayTileTexture(
   dayNum: number,
@@ -238,33 +188,7 @@ function createLaptopScreenTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-function createFloorGridTexture(): THREE.CanvasTexture {
-  const size = 512;
-  const c = document.createElement('canvas');
-  c.width = size;
-  c.height = size;
-  const ctx = c.getContext('2d')!;
-  ctx.fillStyle = '#eaf2f7';
-  ctx.fillRect(0, 0, size, size);
-  ctx.strokeStyle = 'rgba(17, 88, 124, 0.08)';
-  ctx.lineWidth = 2;
-  for (let i = 0; i <= size; i += 64) {
-    ctx.beginPath();
-    ctx.moveTo(i, 0);
-    ctx.lineTo(i, size);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(0, i);
-    ctx.lineTo(size, i);
-    ctx.stroke();
-  }
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(10, 10);
-  return tex;
-}
+// Procedural floor PBR maps are created inside ./three/studioPbr.ts
 
 function buildRoundedRectShape(w: number, h: number, r: number): THREE.Shape {
   const s = new THREE.Shape();
@@ -413,13 +337,15 @@ export function CampusPlanner3D({
       return item;
     };
 
-    // Studio floor with procedural grid texture
-    const floorTex = track(createFloorGridTexture());
-    floorTex.anisotropy = maxAniso;
+    // Architectural studio floor with procedural plastered terrazzo PBR maps
+    const floorPbr = track(createStudioFloorPbrSet(maxAniso));
     const floorMat = track(
       new THREE.MeshStandardMaterial({
-        map: floorTex,
-        roughness: 0.9,
+        map: floorPbr.map,
+        roughnessMap: floorPbr.roughnessMap,
+        bumpMap: floorPbr.bumpMap,
+        bumpScale: 0.012,
+        roughness: 1.0,
         metalness: 0.02,
       }),
     );
@@ -429,7 +355,7 @@ export function CampusPlanner3D({
     scene.add(floor);
 
     const shadowTex = track(createContactShadowTexture());
-    const addContactShadow = (x: number, z: number, sx: number, sz: number, opacity = 0.5) => {
+    const addContactShadow = (x: number, z: number, sx: number, sz: number, opacity = 0.52) => {
       const m = new THREE.Mesh(
         track(new THREE.PlaneGeometry(sx, sz)),
         track(
@@ -446,24 +372,76 @@ export function CampusPlanner3D({
       scene.add(m);
     };
 
-    // Materials with varied roughness & metalness across adjacent parts
+    // Procedural PBR material library (varied roughness/metalness + real grain/micro-relief)
+    const oakPbr = track(createOakPbrSet(maxAniso, 2, 1.5));
+    const slatePbr = track(createSlatePbrSet(maxAniso, 1.5, 1.5));
+    const brassPbr = track(createBrushedMetalPbrSet('#caa566', 0.24, maxAniso, 7731));
+    const aluPbr = track(createBrushedMetalPbrSet('#d1d8dd', 0.3, maxAniso, 9941));
+    const linenBump = track(createLinenBumpTexture(maxAniso));
+    const paperEdgeTex = track(createPaperBlockTexture(maxAniso));
+
     const slateMat = track(
-      new THREE.MeshStandardMaterial({ color: 0x163140, roughness: 0.68, metalness: 0.14 }),
+      new THREE.MeshStandardMaterial({
+        map: slatePbr.map,
+        roughnessMap: slatePbr.roughnessMap,
+        bumpMap: slatePbr.bumpMap,
+        bumpScale: 0.014,
+        roughness: 1.0,
+        metalness: 0.14,
+      }),
     );
     const oakMat = track(
-      new THREE.MeshStandardMaterial({ color: 0xd9c2a4, roughness: 0.78, metalness: 0.02 }),
+      new THREE.MeshStandardMaterial({
+        map: oakPbr.map,
+        roughnessMap: oakPbr.roughnessMap,
+        bumpMap: oakPbr.bumpMap,
+        bumpScale: 0.018,
+        roughness: 1.0,
+        metalness: 0.02,
+      }),
     );
     const brassMat = track(
-      new THREE.MeshStandardMaterial({ color: 0xc9a363, roughness: 0.24, metalness: 0.88 }),
+      new THREE.MeshStandardMaterial({
+        map: brassPbr.map,
+        roughnessMap: brassPbr.roughnessMap,
+        bumpMap: brassPbr.bumpMap,
+        bumpScale: 0.006,
+        roughness: 1.0,
+        metalness: 0.88,
+      }),
     );
     const aluminiumMat = track(
-      new THREE.MeshStandardMaterial({ color: 0xcfd7dc, roughness: 0.28, metalness: 0.82 }),
+      new THREE.MeshStandardMaterial({
+        map: aluPbr.map,
+        roughnessMap: aluPbr.roughnessMap,
+        bumpMap: aluPbr.bumpMap,
+        bumpScale: 0.004,
+        roughness: 1.0,
+        metalness: 0.84,
+      }),
     );
     const paperMat = track(
-      new THREE.MeshStandardMaterial({ color: 0xf7f2e8, roughness: 0.92, metalness: 0.0 }),
+      new THREE.MeshStandardMaterial({
+        map: paperEdgeTex,
+        roughness: 0.94,
+        metalness: 0.0,
+      }),
     );
     const accentTealMat = track(
-      new THREE.MeshStandardMaterial({ color: 0x11587c, roughness: 0.42, metalness: 0.15 }),
+      new THREE.MeshStandardMaterial({
+        color: 0x11587c,
+        bumpMap: linenBump,
+        bumpScale: 0.006,
+        roughness: 0.44,
+        metalness: 0.16,
+      }),
+    );
+    const ceramicMat = track(
+      new THREE.MeshStandardMaterial({
+        color: 0xebe6dd,
+        roughness: 0.28,
+        metalness: 0.04,
+      }),
     );
 
     // ---------------------------------------------------------
@@ -516,7 +494,7 @@ export function CampusPlanner3D({
     railBack.position.set(0, 0.31, -2.54);
     pedestalGroup.add(railFront, railBack);
 
-    // Upright scalloped Month Header Plaque supported on 2 brass posts
+    // Upright architectural Month Header Plaque supported on 2 brass posts
     const postGeo = track(new THREE.CylinderGeometry(0.065, 0.08, 1.05, 16));
     const postL = new THREE.Mesh(postGeo, brassMat);
     postL.position.set(-2.6, 0.85, -2.18);
@@ -591,7 +569,13 @@ export function CampusPlanner3D({
       b.position.y = y;
       b.rotation.y = rotY;
       const coverMat = track(
-        new THREE.MeshStandardMaterial({ color: coverHex, roughness: 0.62, metalness: 0.08 }),
+        new THREE.MeshStandardMaterial({
+          color: coverHex,
+          bumpMap: linenBump,
+          bumpScale: 0.012,
+          roughness: 0.76,
+          metalness: 0.04,
+        }),
       );
       const botCover = new THREE.Mesh(track(new THREE.BoxGeometry(w, 0.04, d)), coverMat);
       botCover.position.y = 0.02;
@@ -755,30 +739,182 @@ export function CampusPlanner3D({
     scene.add(beaconGroup);
     addContactShadow(-4.45, -0.75, 2.2, 2.2, 0.42);
 
-    // Small decorative campus pillar cluster (Right-Back) to balance composition
-    const accentPillar = new THREE.Group();
-    accentPillar.position.set(4.5, 0, -1.15);
-    [
-      [0, 0.55, 0, 0.34, 0x0e6d68],
-      [0.62, 0.92, -0.25, 0.32, 0x11587c],
-      [-0.56, 0.38, 0.28, 0.3, 0xd08926],
-    ].forEach(([px, ph, pz, rad, hex]) => {
-      const p = new THREE.Mesh(
-        track(new THREE.CylinderGeometry(rad * 0.92, rad, ph, 24)),
-        track(new THREE.MeshStandardMaterial({ color: hex, roughness: 0.48, metalness: 0.18 })),
+    // ---------------------------------------------------------
+    // 5. COMPOSITE ARCHITECTURAL DESK LAMP (Right-Back)
+    // ---------------------------------------------------------
+    const lampGroup = new THREE.Group();
+    lampGroup.position.set(4.95, 0, -0.95);
+    lampGroup.rotation.y = -2.25;
+
+    const lampBasePts = [
+      new THREE.Vector2(0.01, 0),
+      new THREE.Vector2(0.62, 0),
+      new THREE.Vector2(0.58, 0.12),
+      new THREE.Vector2(0.32, 0.22),
+      new THREE.Vector2(0.14, 0.3),
+      new THREE.Vector2(0.01, 0.32),
+    ];
+    const lampBase = new THREE.Mesh(track(new THREE.LatheGeometry(lampBasePts, 32)), slateMat);
+    lampBase.castShadow = true;
+    lampBase.receiveShadow = true;
+    lampGroup.add(lampBase);
+
+    const lampBaseCollar = new THREE.Mesh(track(new THREE.CylinderGeometry(0.14, 0.16, 0.14, 24)), brassMat);
+    lampBaseCollar.position.y = 0.28;
+    lampGroup.add(lampBaseCollar);
+
+    const armCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 0.32, 0),
+      new THREE.Vector3(-0.18, 1.35, -0.05),
+      new THREE.Vector3(0.16, 2.38, 0.22),
+      new THREE.Vector3(0.62, 2.52, 0.45),
+    ]);
+    const armTube = new THREE.Mesh(track(new THREE.TubeGeometry(armCurve, 32, 0.045, 14, false)), brassMat);
+    armTube.castShadow = true;
+    lampGroup.add(armTube);
+
+    const knuckle = new THREE.Mesh(track(new THREE.SphereGeometry(0.085, 20, 16)), brassMat);
+    knuckle.position.set(-0.16, 1.35, -0.05);
+    lampGroup.add(knuckle);
+
+    const shadeGroup = new THREE.Group();
+    shadeGroup.position.set(0.68, 2.48, 0.48);
+    shadeGroup.rotation.z = -0.35;
+    shadeGroup.rotation.x = 0.2;
+    const shadePts = [
+      new THREE.Vector2(0.06, 0.22),
+      new THREE.Vector2(0.16, 0.18),
+      new THREE.Vector2(0.46, -0.26),
+      new THREE.Vector2(0.43, -0.28),
+      new THREE.Vector2(0.14, 0.14),
+    ];
+    const shadeMesh = new THREE.Mesh(track(new THREE.LatheGeometry(shadePts, 32)), slateMat);
+    shadeMesh.castShadow = true;
+    const shadeTrim = new THREE.Mesh(track(new THREE.TorusGeometry(0.45, 0.018, 12, 36)), brassMat);
+    shadeTrim.rotation.x = Math.PI / 2;
+    shadeTrim.position.y = -0.26;
+    const bulbMat = track(
+      new THREE.MeshStandardMaterial({
+        color: 0xfff3d6,
+        emissive: 0xffd592,
+        emissiveIntensity: 1.5,
+        roughness: 0.2,
+      }),
+    );
+    const bulb = new THREE.Mesh(track(new THREE.SphereGeometry(0.12, 18, 14)), bulbMat);
+    bulb.position.y = -0.06;
+    shadeGroup.add(shadeMesh, shadeTrim, bulb);
+    lampGroup.add(shadeGroup);
+
+    const deskGlow = new THREE.PointLight(0xffe1b0, 1.4, 7.5, 2);
+    deskGlow.position.set(0.55, 2.05, 0.55);
+    lampGroup.add(deskGlow);
+
+    scene.add(lampGroup);
+    addContactShadow(4.95, -0.95, 1.85, 1.85, 0.46);
+
+    // ---------------------------------------------------------
+    // 6. STONEWARE PENCIL TUMBLER (Beside Laptop Workstation)
+    // ---------------------------------------------------------
+    const cupGroup = new THREE.Group();
+    cupGroup.position.set(4.12, 0, 3.32);
+    const cupPts = [
+      new THREE.Vector2(0.01, 0),
+      new THREE.Vector2(0.24, 0),
+      new THREE.Vector2(0.28, 0.18),
+      new THREE.Vector2(0.26, 0.54),
+      new THREE.Vector2(0.22, 0.54),
+      new THREE.Vector2(0.22, 0.07),
+      new THREE.Vector2(0.01, 0.07),
+    ];
+    const cup = new THREE.Mesh(track(new THREE.LatheGeometry(cupPts, 28)), ceramicMat);
+    cup.castShadow = true;
+    cup.receiveShadow = true;
+    cupGroup.add(cup);
+
+    const pencilSpecs: Array<[number, number, number, number, number]> = [
+      [-0.07, 0.02, 0.18, 0.12, 0xe8b84b],
+      [0.06, -0.04, -0.15, 0.08, 0x11587c],
+      [0.01, 0.07, 0.05, -0.18, 0xc8644f],
+    ];
+    const barrelGeo = track(new THREE.CylinderGeometry(0.026, 0.026, 0.72, 6));
+    const ferruleGeo = track(new THREE.CylinderGeometry(0.027, 0.027, 0.07, 12));
+    const eraserGeo = track(new THREE.CylinderGeometry(0.025, 0.025, 0.055, 12));
+    const eraserMat = track(new THREE.MeshStandardMaterial({ color: 0xd98c84, roughness: 0.85, metalness: 0.0 }));
+    const tipGeo = track(new THREE.ConeGeometry(0.026, 0.12, 6));
+    const leadGeo = track(new THREE.ConeGeometry(0.0085, 0.036, 6));
+    pencilSpecs.forEach(([px, pz, rx, rz, hex], idx) => {
+      const p = new THREE.Group();
+      p.position.set(px, 0.42, pz);
+      p.rotation.set(rx, 0, rz);
+      const barrel = new THREE.Mesh(
+        barrelGeo,
+        track(new THREE.MeshStandardMaterial({ color: hex, roughness: 0.45, metalness: 0.05 })),
       );
-      p.position.set(px, ph / 2, pz);
-      p.castShadow = true;
-      p.receiveShadow = true;
-      const cap = new THREE.Mesh(
-        track(new THREE.CylinderGeometry(rad * 0.95, rad * 0.95, 0.04, 24)),
-        brassMat,
-      );
-      cap.position.set(px, ph + 0.02, pz);
-      accentPillar.add(p, cap);
+      barrel.castShadow = true;
+      p.add(barrel);
+      if (idx === 1) {
+        const ferrule = new THREE.Mesh(ferruleGeo, brassMat);
+        ferrule.position.y = 0.39;
+        const eraser = new THREE.Mesh(eraserGeo, eraserMat);
+        eraser.position.y = 0.445;
+        p.add(ferrule, eraser);
+      } else {
+        const tip = new THREE.Mesh(tipGeo, oakMat);
+        tip.position.y = 0.42;
+        const lead = new THREE.Mesh(leadGeo, slateMat);
+        lead.position.y = 0.468;
+        p.add(tip, lead);
+      }
+      cupGroup.add(p);
     });
-    scene.add(accentPillar);
-    addContactShadow(4.5, -1.15, 2.3, 1.9, 0.4);
+    scene.add(cupGroup);
+    addContactShadow(4.12, 3.32, 0.88, 0.88, 0.42);
+
+    // ---------------------------------------------------------
+    // 7. SPIRAL-BOUND FIELD NOTEBOOK (Left-Front foreground)
+    // ---------------------------------------------------------
+    const noteGroup = new THREE.Group();
+    noteGroup.position.set(-2.75, 0, 3.76);
+    noteGroup.rotation.y = Math.PI - 0.32;
+    const coverMatNote = track(
+      new THREE.MeshStandardMaterial({
+        color: 0x0e5678,
+        bumpMap: linenBump,
+        bumpScale: 0.012,
+        roughness: 0.78,
+        metalness: 0.04,
+      }),
+    );
+    const noteBase = new THREE.Mesh(track(new THREE.BoxGeometry(1.18, 0.04, 0.86)), coverMatNote);
+    noteBase.position.y = 0.02;
+    noteBase.castShadow = true;
+    noteBase.receiveShadow = true;
+    const notePages = new THREE.Mesh(track(new THREE.BoxGeometry(1.12, 0.09, 0.8)), paperMat);
+    notePages.position.set(0.01, 0.085, 0);
+    notePages.castShadow = true;
+    const noteTop = new THREE.Mesh(track(new THREE.BoxGeometry(1.18, 0.03, 0.86)), coverMatNote);
+    noteTop.position.y = 0.145;
+    noteTop.castShadow = true;
+    noteTop.receiveShadow = true;
+    noteGroup.add(noteBase, notePages, noteTop);
+
+    // Instanced brass spiral coil rings along notebook spine
+    const ringGeo = track(new THREE.TorusGeometry(0.068, 0.012, 10, 22));
+    const ringCount = 12;
+    const coils = new THREE.InstancedMesh(ringGeo, brassMat, ringCount);
+    for (let i = 0; i < ringCount; i++) {
+      _dummyObj.position.set(-0.46 + (i / (ringCount - 1)) * 0.92, 0.09, -0.43);
+      _dummyObj.rotation.set(0, Math.PI / 2, 0);
+      _dummyObj.scale.set(1, 1, 1);
+      _dummyObj.updateMatrix();
+      coils.setMatrixAt(i, _dummyObj.matrix);
+    }
+    coils.instanceMatrix.needsUpdate = true;
+    coils.computeBoundingSphere();
+    noteGroup.add(coils);
+    scene.add(noteGroup);
+    addContactShadow(-2.75, 3.76, 1.55, 1.25, 0.42);
 
     // ---------------------------------------------------------
     // Render-on-demand loop with software WebGL pacing
@@ -901,7 +1037,7 @@ export function CampusPlanner3D({
       }).length;
 
       if (plaqueTex) plaqueTex.dispose();
-      plaqueTex = createPlaqueTexture(MONTH_NAMES[m], String(y), monthCount);
+      plaqueTex = createArchitecturalPlaqueTexture(MONTH_NAMES[m], String(y), monthCount);
       plaqueTex.anisotropy = maxAniso;
       plaqueMat.map = plaqueTex;
       plaqueMat.needsUpdate = true;

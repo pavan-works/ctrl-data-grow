@@ -1,10 +1,20 @@
 import type { CSSProperties } from 'react';
 import { DOMAINS } from '../data/cdg';
-import { pad2 } from '../utils/cdg';
+import { pad2, parseInternalHref, type RoutePath } from '../utils/cdg';
 import { SafeImage } from './SafeImage';
 
-export function Treatments() {
+interface TreatmentsProps {
+  onNavigate: (path: RoutePath, hash?: string) => void;
+}
+
+export function Treatments({ onNavigate }: TreatmentsProps) {
   const total = pad2(DOMAINS.length);
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    const parsed = parseInternalHref(href);
+    if (!parsed) return;
+    e.preventDefault();
+    onNavigate(parsed.path, parsed.hash);
+  };
   return (
     <section id="domains" className="treat">
       <div className="treat__pin">
@@ -50,7 +60,12 @@ export function Treatments() {
                     <small>{d.metaSmall}</small>
                     {d.meta}
                   </p>
-                  <a className="tcard__go" href={d.href} aria-label={d.aria}>
+                  <a
+                    className="tcard__go"
+                    href={d.href}
+                    aria-label={d.aria}
+                    onClick={(e) => handleLinkClick(e, d.href)}
+                  >
                     {d.cta}
                   </a>
                 </div>
@@ -65,7 +80,11 @@ export function Treatments() {
               Share your department syllabus, semester level, and session duration.
               We&apos;ll help match the right domain and verified industry speaker.
             </p>
-            <a className="btn btn--light" href="#plan">
+            <a
+              className="btn btn--light"
+              href="/planner"
+              onClick={(e) => handleLinkClick(e, '/planner')}
+            >
               Plan a session
               <span className="btn__ic">
                 <svg aria-hidden="true">

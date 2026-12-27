@@ -98,7 +98,7 @@ export function useCdgMotion(route: RoutePath) {
 
     // Hero mascot click-pop & pointer depth parallax
     $$('[data-fx]').forEach((fx) => {
-      const mascot = $('.fx-tooth', fx);
+      const mascot = $('.fx-mascot', fx);
       if (!mascot) return;
       on(mascot, 'click', () => {
         mascot.classList.remove('is-pop');
@@ -413,7 +413,7 @@ export function useCdgMotion(route: RoutePath) {
           delay: 0.15,
         });
         $$('.fx-o').forEach((p) => p.setAttribute('pathLength', '1'));
-        const heroMascot = $('.fx-tooth', hero);
+        const heroMascot = $('.fx-mascot', hero);
         if (heroMascot) {
           on(heroMascot, 'click', (e) => {
             const [mx, my] = mid(e.currentTarget as Element);
@@ -510,13 +510,13 @@ export function useCdgMotion(route: RoutePath) {
         }
       });
 
-      // Data-pipeline capsule squeezing striped signal ribbon
+      // Architect's drafting pencil sketching the learning journey ribbon
       $$('[data-paste]').forEach((box) => {
         const ls = $$<SVGPathElement>('.paste__l', box);
-        const capsule = $('.paste__tube', box);
+        const pencil = $('.paste__tube', box);
         const body = $('.paste__body', box);
         const path = ls[0];
-        if (!path || !capsule || !body) return;
+        if (!path || !pencil || !body) return;
         const len = path.getTotalLength();
         const o = { p: 0 };
         const draw = () => {
@@ -526,9 +526,9 @@ export function useCdgMotion(route: RoutePath) {
           ls.forEach((l) => {
             l.style.strokeDashoffset = String(1 - o.p);
           });
-          capsule.setAttribute(
+          pencil.setAttribute(
             'transform',
-            `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${(tilt * 0.45).toFixed(1)})`,
+            `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${(tilt * 0.35).toFixed(1)})`,
           );
         };
         draw();
@@ -545,8 +545,8 @@ export function useCdgMotion(route: RoutePath) {
           .to(o, { p: 1, duration: 1, onUpdate: draw }, 0)
           .fromTo(
             body,
-            { scaleY: 1.06 },
-            { scaleY: 0.74, duration: 1, transformOrigin: '0% 50%' },
+            { scale: 0.96 },
+            { scale: 1, duration: 1, transformOrigin: '0% 50%' },
             0,
           );
       });
@@ -674,11 +674,9 @@ export function useCdgMotion(route: RoutePath) {
       const ribbon = (k: number, d = '') =>
         (
           [
-            [43, 'var(--ink)'],
-            [38, '#fff'],
-            [24, 'var(--hi)'],
-            [13, '#fff'],
-            [5, 'var(--coral)'],
+            [12, 'var(--ink)'],
+            [7, 'var(--teal)'],
+            [2.2, 'var(--butter)'],
           ] as Array<[number, string]>
         )
           .map(
@@ -687,35 +685,46 @@ export function useCdgMotion(route: RoutePath) {
           )
           .join('');
 
-      // CDG geometric learning-node mascot (transitions from muted raw state to bright ready state)
+      // CDG Graduation-Cap Scholar Bot matching CdgMascot.tsx (viewBox 140x124)
       const cdgNode = (extra = '') =>
         `<g class="ty">` +
-        `<path d="M60 22V10" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/>` +
-        `<circle cx="60" cy="8" r="5" fill="var(--coral)" stroke="var(--ink)" stroke-width="2.5"/>` +
-        `<path d="${CDG_MASCOT_PATH}" fill="#fff"/>` +
-        `<path class="ty-raw" d="${CDG_MASCOT_PATH}" fill="#d8e3e8"/>` +
+        // Ear dials framing horizontal visor head
+        `<rect x="1" y="70" width="10" height="22" rx="5" style="fill:var(--teal)" stroke="var(--ink)" stroke-width="2.4"/>` +
+        `<rect x="129" y="70" width="10" height="22" rx="5" style="fill:var(--teal)" stroke="var(--ink)" stroke-width="2.4"/>` +
+        // Wide horizontal robot chassis
+        `<path d="${CDG_MASCOT_PATH}" style="fill:var(--paper)"/>` +
+        `<path d="M8 90H132V92C132 103 125 110 114 110H26C15 110 8 103 8 92Z" style="fill:color-mix(in oklab,var(--teal) 14%,var(--paper))"/>` +
+        `<path class="ty-raw" d="${CDG_MASCOT_PATH}" style="fill:color-mix(in oklab,var(--ink) 18%,var(--paper))"/>` +
         `<path class="paste__o" d="${CDG_MASCOT_PATH}" style="stroke:var(--outline,var(--ink))"/>` +
-        `<path d="M22 39c1-6 6-10 13-11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>` +
-        `<circle cx="34" cy="70" r="6" fill="var(--coral)" opacity=".45"/>` +
-        `<circle cx="86" cy="70" r="6" fill="var(--coral)" opacity=".45"/>` +
-        `<g class="ty-eyes" fill="#132321"><ellipse cx="46" cy="56" rx="4.6" ry="5.8"/><ellipse cx="74" cy="56" rx="4.6" ry="5.8"/></g>` +
-        `<path class="ty-mouth" fill="none" stroke="#132321" stroke-width="3" stroke-linecap="round"/>${extra}</g>`;
+        // Dark glass visor display
+        `<rect x="20" y="61" width="100" height="40" rx="16" fill="#132321" stroke="var(--ink)" stroke-width="2.4"/>` +
+        `<path d="M26 65C44 63 68 63 86 65" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.22"/>` +
+        // Luminous visor eyes & friendly LED mouth
+        `<g class="ty-eyes" style="fill:var(--hi)"><ellipse cx="52" cy="79" rx="5.8" ry="6.8"/><ellipse cx="88" cy="79" rx="5.8" ry="6.8"/></g>` +
+        `<path class="ty-mouth" fill="none" style="stroke:var(--hi)" stroke-width="2.8" stroke-linecap="round"/>` +
+        // Mortarboard graduation cap + dangling coral tassel
+        `<path d="M42 42H98V52H42Z" style="fill:var(--teal)" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>` +
+        `<path d="M70 16L124 34L70 50L16 34Z" style="fill:var(--ink)" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>` +
+        `<path d="M32 34L70 21L108 34" fill="none" stroke="var(--paper)" stroke-width="1.5" opacity="0.28" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<path d="M70 33L110 40L116 56" fill="none" style="stroke:var(--coral)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<circle cx="70" cy="33" r="4.2" style="fill:var(--coral)" stroke="var(--ink)" stroke-width="2"/>` +
+        `<path d="M116 55L112 66H120Z" style="fill:var(--coral)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>${extra}</g>`;
 
       const mood = (g: Element, k: number, look = 0) => {
         const rawLayer = $('.ty-raw', g) as SVGElement | null;
         const eyes = $('.ty-eyes', g);
         const mouth = $('.ty-mouth', g);
-        if (rawLayer) rawLayer.style.opacity = String(1 - k);
+        if (rawLayer) rawLayer.style.opacity = String((1 - k) * 0.65);
         if (eyes) {
           eyes.setAttribute(
             'transform',
-            `translate(${look} ${(56 * (1 - (0.3 + 0.7 * k))).toFixed(2)}) scale(1 ${(0.3 + 0.7 * k).toFixed(3)})`,
+            `translate(${look} ${(79 * (1 - (0.35 + 0.65 * k))).toFixed(2)}) scale(1 ${(0.35 + 0.65 * k).toFixed(3)})`,
           );
         }
         if (mouth) {
           mouth.setAttribute(
             'd',
-            `M${50 + look} ${(75 - k * 4).toFixed(1)}q10 ${(-6 + 16 * k).toFixed(1)} 20 0`,
+            `M${60 + look} ${(92 - k * 3).toFixed(1)}q10 ${(-4 + 12 * k).toFixed(1)} 20 0`,
           );
         }
       };
@@ -879,7 +888,7 @@ export function useCdgMotion(route: RoutePath) {
           () => {
             const o = { v: 86 };
             demo = gsap.to(o, {
-              v: 40,
+              v: 50,
               duration: 1.9,
               delay: 0.6,
               ease: 'power3.inOut',
@@ -891,11 +900,11 @@ export function useCdgMotion(route: RoutePath) {
         );
       });
 
-      // Walking CDG learning-node mascot band after outcomes
+      // Walking Scholar Bot band after outcomes with floating idea sparks & mini bulbs
       band('[data-walker]', (svg, edge) => {
         const from = edge + 180;
         const to = 280;
-        const ground = (x: number) => 158 + Math.sin(x / 165) * 17;
+        const ground = (x: number) => 162 + Math.sin(x / 165) * 16;
         const pts: string[] = [];
         for (let x = from; x >= to; x -= 8) {
           pts.push(`${x} ${ground(x).toFixed(1)}`);
@@ -904,13 +913,25 @@ export function useCdgMotion(route: RoutePath) {
           '<g class="leg"><path fill="none" style="stroke:var(--ink)" stroke-width="6" stroke-linecap="round"/><path class="paste__o" d="M9 5H-13C-19 5-19-3-12-4L-3-6V-11H9Z" style="fill:var(--coral)"/></g>';
         const arm =
           '<path class="arm" fill="none" style="stroke:var(--ink)" stroke-width="5" stroke-linecap="round"/>';
+        const ideaToken = (i: number) => {
+          if (i % 3 === 0) {
+            // Mini glowing idea bulb
+            return '<g class="bubble"><circle cx="0" cy="-2" r="5.5" style="fill:var(--butter)" stroke="var(--ink)" stroke-width="1.6"/><rect x="-3" y="3.2" width="6" height="3.2" rx="1.2" style="fill:var(--teal)" stroke="var(--ink)" stroke-width="1.2"/></g>';
+          }
+          if (i % 3 === 1) {
+            // Tiny four-point idea spark
+            return '<g class="bubble" style="color:var(--coral)"><use href="#i-spark" x="-8" y="-8" width="16" height="16"/></g>';
+          }
+          // Mini open-book glyph
+          return '<g class="bubble"><path d="M-8 -4h6a2 2 0 0 1 2 2v7a2 2 0 0 0-2-1.5h-6ZM8 -4H2a2 2 0 0 0-2 2v7a2 2 0 0 1 2-1.5h6Z" style="fill:var(--hi)" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/></g>';
+        };
         svg.innerHTML =
           ribbon(1, `M${pts.join('L')}`) +
           `<g class="walker">${leg}${arm}${arm}${cdgNode()}${leg}${Array.from(
-            { length: 7 },
-            () => '<circle class="bubble" r="8"/>',
+            { length: 6 },
+            (_, i) => ideaToken(i),
           ).join('')}` +
-          '<g class="glad" style="color:var(--coral)"><use href="#i-spark" x="-26" y="-10" width="26" height="26"/><use href="#i-spark" x="116" y="4" width="18" height="18" style="color:var(--accent-ink)"/></g></g>';
+          '<g class="glad" style="color:var(--coral)"><use href="#i-spark" x="-24" y="6" width="24" height="24"/><use href="#i-spark" x="132" y="10" width="18" height="18" style="color:var(--accent-ink)"/></g></g>';
         const ls = $$<SVGPathElement>('.paste__l', svg);
         const walker = $('.walker', svg);
         const face = $('.ty', svg);
@@ -924,54 +945,54 @@ export function useCdgMotion(route: RoutePath) {
           ls.forEach((l) => {
             l.style.strokeDashoffset = String(1 - p);
           });
-          const x = ls[0].getPointAtLength(len * p).x - 74;
+          const x = ls[0].getPointAtLength(len * p).x + 12;
           const step = x / 27;
           const k = ramp(p, 0.2, 0.72);
-          const bob = Math.abs(Math.sin(step)) * 6;
+          const bob = Math.abs(Math.sin(step)) * 5;
           walker?.setAttribute(
             'transform',
-            `translate(${(x - 60).toFixed(1)} ${(ground(x) - 127).toFixed(1)})`,
+            `translate(${(x - 70).toFixed(1)} ${(ground(x) - 144).toFixed(1)})`,
           );
           face?.setAttribute(
             'transform',
-            `translate(0 ${(-bob).toFixed(1)}) rotate(${(-3 + Math.sin(step) * 3.5).toFixed(1)} 60 118)`,
+            `translate(0 ${(-bob).toFixed(1)}) rotate(${(-2 + Math.sin(step) * 3).toFixed(1)} 70 110)`,
           );
           legs.forEach((g, i) => {
             const a = step + i * Math.PI;
-            const hip = i ? 80 : 40;
+            const hip = i ? 94 : 46;
             const fx = hip - Math.cos(a) * -15;
-            const fy = 143 - Math.max(0, Math.sin(a)) * 13;
+            const fy = 138 - Math.max(0, Math.sin(a)) * 12;
             (g.firstChild as Element).setAttribute(
               'd',
-              `M${hip} ${(106 - bob).toFixed(1)}Q${(hip - 7).toFixed(1)} ${(126 - bob / 2).toFixed(1)} ${fx.toFixed(1)} ${(fy - 8).toFixed(1)}`,
+              `M${hip} ${(108 - bob).toFixed(1)}Q${(hip - 6).toFixed(1)} ${(124 - bob / 2).toFixed(1)} ${fx.toFixed(1)} ${(fy - 8).toFixed(1)}`,
             );
             (g.lastChild as Element).setAttribute(
               'transform',
-              `translate(${fx.toFixed(1)} ${fy.toFixed(1)}) rotate(${(Math.max(0, Math.sin(a)) * 16).toFixed(1)})`,
+              `translate(${fx.toFixed(1)} ${fy.toFixed(1)}) rotate(${(Math.max(0, Math.sin(a)) * 15).toFixed(1)})`,
             );
           });
           arms.forEach((m, i) => {
-            const w = Math.cos(step + i * Math.PI) * 15;
-            const sx = i ? 92 : 26;
+            const w = Math.cos(step + i * Math.PI) * 14;
+            const sx = i ? 126 : 14;
             m.setAttribute(
               'd',
-              `M${sx} ${(70 - bob).toFixed(1)}Q${sx + (i ? 22 : -22)} ${(78 - bob).toFixed(1)} ${(sx + (i ? 20 : -20) + w).toFixed(1)} ${(96 - bob).toFixed(1)}`,
+              `M${sx} ${(86 - bob).toFixed(1)}Q${sx + (i ? 18 : -18)} ${(92 - bob).toFixed(1)} ${(sx + (i ? 18 : -18) + w).toFixed(1)} ${(106 - bob).toFixed(1)}`,
             );
           });
-          if (face) mood(face, k, -7);
+          if (face) mood(face, k, -5);
           const pulse = Math.sin(Math.PI * ramp(p, 0.14, 0.86));
           nodes.forEach((b, j) => {
-            const life = (p * 7 + j / 7) % 1;
+            const life = (p * 6 + j / 6) % 1;
             b.setAttribute(
               'transform',
-              `translate(${(18 + ((j * 47) % 92) + life * 26).toFixed(1)} ${(92 - ((j * 31) % 58) - life * 46).toFixed(1)}) scale(${(Math.sin(Math.PI * life) * pulse * (0.55 + (j % 3) * 0.25)).toFixed(3)})`,
+              `translate(${(22 + ((j * 45) % 98) + life * 24).toFixed(1)} ${(30 - ((j * 17) % 24) - life * 36).toFixed(1)}) scale(${(Math.sin(Math.PI * life) * pulse * (0.7 + (j % 3) * 0.2)).toFixed(3)})`,
             );
           });
           if (glad) glad.style.opacity = String(ramp(p, 0.74, 0.92));
         };
       });
 
-      // Surfing CDG mascot band riding a stabilized signal wave
+      // Gliding Scholar Bot band riding a calming learning curve beneath FAQ
       band('[data-relief]', (svg, edge) => {
         const X = 1250;
         const pts: Array<[number, number]> = [];
@@ -984,10 +1005,13 @@ export function useCdgMotion(route: RoutePath) {
         svg.innerHTML =
           ribbon(1, `M${pts.map((q) => `${q[0]} ${q[1].toFixed(1)}`).join('L')}`) +
           '<g class="rider">' +
-          cdgNode(
-            '<g transform="rotate(-14 90 88)"><rect x="74" y="76" width="28" height="18" rx="6" fill="var(--hi)" stroke="#132321" stroke-width="2"/><path d="M80 85h16" stroke="#132321" stroke-width="2" stroke-linecap="round"/></g>',
-          ) +
-          '<g class="glad" style="color:var(--coral)"><use href="#i-spark" x="112" y="-14" width="26" height="26"/><use href="#i-spark" x="-22" y="6" width="18" height="18" style="color:var(--accent-ink)"/></g></g>';
+          cdgNode() +
+          '<g class="glad" style="color:var(--coral)">' +
+          '<circle cx="-24" cy="24" r="5" style="fill:var(--butter)" stroke="var(--ink)" stroke-width="1.6"/>' +
+          '<circle cx="-42" cy="14" r="3" style="fill:var(--teal)"/>' +
+          '<use href="#i-spark" x="128" y="-2" width="24" height="24"/>' +
+          '<use href="#i-spark" x="-18" y="16" width="18" height="18" style="color:var(--accent-ink)"/>' +
+          '</g></g>';
         const ls = $$<SVGPathElement>('.paste__l', svg);
         const rider = $('.rider', svg);
         const glad = $('.glad', svg) as SVGElement | null;
@@ -1005,10 +1029,10 @@ export function useCdgMotion(route: RoutePath) {
           const k = ramp(p, 0.38, 0.78);
           rider?.setAttribute(
             'transform',
-            `translate(${(a.x - 60).toFixed(1)} ${(a.y - 138).toFixed(1)}) rotate(${(tilt * 0.8).toFixed(1)} 60 138)`,
+            `translate(${(a.x - 70).toFixed(1)} ${(a.y - 115).toFixed(1)}) rotate(${(tilt * 0.7).toFixed(1)} 70 115)`,
           );
           if (face) {
-            mood(face, k, -7);
+            mood(face, k, -5);
             const rawLayer = $('.ty-raw', face) as SVGElement | null;
             if (rawLayer) rawLayer.style.opacity = '0';
           }
@@ -1221,20 +1245,53 @@ export function useCdgMotion(route: RoutePath) {
         });
       });
 
-      // Fiber cable spool lays ribbon across mentor badge strap tops
+      // Thought-to-Action Conduit: flowing knowledge line threading mentor lanyards
+      // into an Open Book -> Synaptic Brain Constellation -> Illuminated Lightbulb emblem.
       $$('[data-rope]').forEach((box) => {
         const svg = $<SVGSVGElement>('svg', box);
         const badges = $$('.badge');
         const badgesWrap = $('.badges');
         if (!svg || !badgesWrap) return;
         const o = { p: 0 };
+        const nodeMarks = badges
+          .map(
+            () =>
+              '<g class="rope__node">' +
+              '<circle r="10.5" style="fill:var(--paper)" stroke="var(--ink)" stroke-width="2"/>' +
+              '<circle r="4.6" style="fill:var(--butter)" stroke="var(--teal)" stroke-width="1.6"/>' +
+              '</g>',
+          )
+          .join('');
         svg.innerHTML =
-          ribbon(0.56) +
-          '<g class="rope__box"><g transform="translate(-10 -42)"><rect x="0" y="0" width="112" height="84" rx="22" style="fill:var(--paper)"/><path d="M0 26H112V62A22 22 0 0 1 90 84H22A22 22 0 0 1 0 62Z" style="fill:var(--teal)"/><rect x="0" y="26" width="112" height="5" style="fill:var(--coral)"/><path d="M14 72H98M20 78H92" style="stroke:var(--ink)" stroke-width="1.4" opacity=".25"/><path d="M12 14C30 9 60 8 84 9" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/><rect class="paste__o" x="0" y="0" width="112" height="84" rx="22"/><rect class="paste__o" x="38" y="-9" width="36" height="10" rx="4" style="fill:var(--hi)"/><rect class="paste__o" x="-9" y="32" width="13" height="20" rx="4" style="fill:var(--hi)"/><use href="#i-cdg" x="18" y="42" width="18" height="18" style="color:var(--hi)"/><text class="paste__label" x="42" y="57">fiber</text></g></g>';
+          ribbon(0.76) +
+          nodeMarks +
+          '<defs><clipPath id="rope-brain-clip"><circle cx="62" cy="24" r="42"/></clipPath></defs>' +
+          '<g class="rope__box">' +
+          '<g transform="translate(-8 -62)">' +
+          // Ambient sunlit halo & crisp circular white medallion so artwork reads cleanly on all 5 themes
+          '<circle cx="62" cy="24" r="51" style="fill:var(--butter)" opacity="0.24"/>' +
+          '<circle cx="62" cy="24" r="44" fill="#ffffff" stroke="var(--ink)" stroke-width="2.2"/>' +
+          // Brain-lightbulb artwork clipped tightly inside the circular medallion
+          '<image href="/assets/aistudio/image_9cb3b229.png" x="18" y="-20" width="88" height="88" preserveAspectRatio="xMidYMid slice" clip-path="url(#rope-brain-clip)"/>' +
+          '<circle cx="62" cy="24" r="42" fill="none" stroke="var(--teal)" stroke-width="1.3" opacity="0.35"/>' +
+          // Open hardcover book foundation cradling the creative mind crest
+          '<path d="M12 64H56C59.5 64 62 66.5 62 70V92C52 87 26 87 12 92Z" style="fill:var(--paper)" stroke="var(--ink)" stroke-width="2.1" stroke-linejoin="round"/>' +
+          '<path d="M112 64H68C64.5 64 62 66.5 62 70V92C72 87 98 87 112 92Z" style="fill:var(--paper)" stroke="var(--ink)" stroke-width="2.1" stroke-linejoin="round"/>' +
+          // Subtle book cover edge underneath
+          '<path d="M8 90C24 85 50 85 62 93C74 85 100 85 116 90L114 95C100 90 74 90 62 98C50 90 24 90 10 95Z" style="fill:var(--teal)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>' +
+          // Delicate ruled page lines
+          '<path d="M22 73H51M22 81H47M73 73H102M77 81H102" fill="none" style="stroke:var(--ink)" stroke-width="1.3" stroke-linecap="round" opacity="0.32"/>' +
+          // Coral bookmark ribbon emerging from center spine
+          '<path d="M62 72V101L57 96.5L52 101V87" style="fill:var(--coral)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>' +
+          // Orbiting tiny idea sparks framing the crest
+          '<use href="#i-spark" x="102" y="-6" width="16" height="16" style="color:var(--coral)"/>' +
+          '<use href="#i-spark" x="4" y="14" width="14" height="14" style="color:var(--accent-ink)"/>' +
+          '</g></g>';
         addCleanup(() => {
           svg.innerHTML = '';
         });
         const ls = $$<SVGPathElement>('.paste__l', svg);
+        const nodes = $$<SVGGElement>('.rope__node', svg);
         const spool = $('.rope__box', svg);
         let was = '';
         let slack = 0;
@@ -1270,7 +1327,7 @@ export function useCdgMotion(route: RoutePath) {
               ]);
             }
           });
-          q.push([W - 118, 16]);
+          q.push([W - 128, 16]);
           const d =
             `M${q[0].join(' ')}` +
             q
@@ -1292,13 +1349,20 @@ export function useCdgMotion(route: RoutePath) {
             l.setAttribute('d', d);
             l.style.strokeDashoffset = String(1 - o.p);
           });
+          nodes.forEach((nodeEl, idx) => {
+            const pt = knots[idx];
+            if (!pt) return;
+            nodeEl.setAttribute('transform', `translate(${pt[0].toFixed(1)} ${pt[1].toFixed(1)})`);
+            const approx = W > 0 ? Math.min(1, Math.max(0, pt[0] / W)) : 0;
+            nodeEl.style.opacity = o.p >= approx * 0.85 ? '1' : '0';
+          });
           const L = ls[0].getTotalLength();
           const e = ls[0].getPointAtLength(L * o.p);
           const f = ls[0].getPointAtLength(Math.max(0, L * o.p - 8));
           const tilt = (Math.atan2(e.y - f.y, e.x - f.x) * 180) / Math.PI;
           spool.setAttribute(
             'transform',
-            `translate(${e.x.toFixed(1)} ${e.y.toFixed(1)}) rotate(${(tilt * 0.6).toFixed(1)})`,
+            `translate(${e.x.toFixed(1)} ${e.y.toFixed(1)}) rotate(${(tilt * 0.28).toFixed(1)})`,
           );
         });
       });
@@ -1401,7 +1465,7 @@ export function useCdgMotion(route: RoutePath) {
       // Footer: panel opens, content catches up, mascot rolls in, ring spins with scroll
       $$('.foot').forEach((foot) => {
         panel(foot, 'top 35%');
-        const mascot = $('.foot__tooth', foot);
+        const mascot = $('.foot__mascot', foot);
         if (mascot) {
           gsap.fromTo(
             mascot,

@@ -1,119 +1,138 @@
-// Friendly Ctrl+Data+Grow geometric bot/node mascot.
-// Preserves exact gaze tracking (.fx-pupil), click-pop (.is-pop), and footer grin (.is-grin) hooks.
+// Iconic Ctrl+Data+Grow Graduation-Cap Scholar Bot mascot.
+// Wide horizontal visor head + mortarboard cap + dangling tassel + glowing idea bulb.
+// Intentionally distinct from any tooth silhouette while keeping gaze tracking (.fx-pupil),
+// click-pop (.is-pop), and footer grin (.is-grin) animation hooks.
 export const CDG_MASCOT_PATH =
-  'M30 22H90C102 22 108 30 108 42V80C108 94 98 104 82 104H68L60 116L52 104H38C22 104 12 94 12 80V42C12 30 18 22 30 22Z';
+  'M26 52H114C125 52 132 59 132 70V92C132 103 125 110 114 110H26C15 110 8 103 8 92V70C8 59 15 52 26 52Z';
 
 export function CdgMascotSvg({ idPrefix = 'fx' }: { idPrefix?: 'fx' | 'ft' }) {
-  const shapeId = `${idPrefix}-cdg-shape`;
-  const halfId = `${idPrefix}-cdg-half`;
+  const screenId = `${idPrefix}-visor-clip`;
   return (
-    <svg className="fx-tooth__in" viewBox="0 0 120 128" overflow="visible">
+    <svg className="fx-mascot__in" viewBox="0 0 140 124" overflow="visible">
       <defs>
-        <clipPath id={shapeId}>
-          <path d={CDG_MASCOT_PATH} />
-        </clipPath>
-        <clipPath id={halfId}>
-          <rect x="60" y="0" width="70" height="128" />
+        <clipPath id={screenId}>
+          <rect x="20" y="61" width="100" height="40" rx="16" />
         </clipPath>
       </defs>
 
-      {/* Antenna node above the mascot shell */}
+      {/* Subtle ear/headphone dials framing the horizontal robot head */}
       <g className="fx-o" aria-hidden="true">
-        <path
-          d="M60 22V10"
-          fill="none"
-          stroke="var(--ink)"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-        />
-        <circle
-          cx="60"
-          cy="8"
-          r="5"
-          fill="var(--coral)"
-          stroke="var(--ink)"
-          strokeWidth="2.5"
-        />
+        <rect x="1" y="70" width="10" height="22" rx="5" style={{ fill: 'var(--teal)' }} />
+        <rect x="129" y="70" width="10" height="22" rx="5" style={{ fill: 'var(--teal)' }} />
       </g>
 
-      <g clipPath={`url(#${shapeId})`}>
-        <path className="fx-paper" d={CDG_MASCOT_PATH} />
-        <path
-          d="M60 18H116V118H60Z"
-          style={{ fill: 'color-mix(in oklab, var(--hi) 38%, var(--paper))' }}
-        />
-        <g clipPath={`url(#${halfId})`} opacity="0.28">
-          <path
-            d="M60 32 114 32M60 44 114 44M60 56 114 56M60 68 114 68M60 80 114 80M60 92 114 92"
-            fill="none"
-            stroke="var(--accent-ink)"
-            strokeWidth="1.6"
-          />
-          <path
-            d="M72 22V112M86 22V112M100 22V112"
-            fill="none"
-            stroke="var(--accent-ink)"
-            strokeWidth="1.6"
-          />
-        </g>
-        <path
-          d="M22 40c1-6 6-10 13-11"
-          fill="none"
-          stroke="#fff"
-          strokeWidth="5"
-          strokeLinecap="round"
-          opacity=".8"
-        />
-        {/* Tiny side node accents */}
-        <rect x="12" y="54" width="6" height="16" rx="3" fill="var(--teal)" opacity="0.25" />
-        <rect x="102" y="54" width="6" height="16" rx="3" fill="var(--teal)" opacity="0.35" />
-      </g>
-
-      {/* Main outline */}
+      {/* Rounded horizontal scholar-bot chassis (no bottom root/notch, no molar shape) */}
+      <path className="fx-paper" d={CDG_MASCOT_PATH} />
+      <path
+        d="M8 90H132V92C132 103 125 110 114 110H26C15 110 8 103 8 92Z"
+        style={{ fill: 'color-mix(in oklab, var(--teal) 14%, var(--paper))' }}
+      />
       <path className="fx-o" d={CDG_MASCOT_PATH} />
 
-      {/* Cheeks */}
-      <circle cx="33" cy="70" r="6" fill="var(--coral)" opacity=".45" />
-      <circle cx="87" cy="70" r="6" fill="var(--coral)" opacity=".45" />
+      {/* Dark glass visor display inside head */}
+      <rect x="20" y="61" width="100" height="40" rx="16" fill="#132321" />
+      <g clipPath={`url(#${screenId})`} opacity="0.16">
+        <path
+          d="M20 71H120M20 81H120M20 91H120"
+          stroke="var(--hi)"
+          strokeWidth="1"
+        />
+        <path d="M24 64C42 62 66 62 84 64" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity="0.45" />
+      </g>
+      <rect
+        x="20"
+        y="61"
+        width="100"
+        height="40"
+        rx="16"
+        fill="none"
+        stroke="var(--ink)"
+        strokeWidth="2.4"
+      />
 
-      {/* Eyes with gaze tracking */}
+      {/* Luminous visor eyes with live gaze tracking */}
       <g className="fx-eyes">
         <g className="fx-pupil">
-          <ellipse cx="45" cy="56" rx="5.2" ry="6.4" fill="#132321" />
-          <circle cx="43.5" cy="53.6" r="2" fill="#fff" />
-          <ellipse cx="75" cy="56" rx="5.2" ry="6.4" fill="#132321" />
-          <circle cx="73.5" cy="53.6" r="2" fill="#fff" />
+          <ellipse cx="52" cy="79" rx="6.2" ry="7.2" style={{ fill: 'var(--hi)' }} />
+          <circle cx="50" cy="76.2" r="2.2" fill="#fff" />
+          <ellipse cx="88" cy="79" rx="6.2" ry="7.2" style={{ fill: 'var(--hi)' }} />
+          <circle cx="86" cy="76.2" r="2.2" fill="#fff" />
         </g>
       </g>
 
-      {/* Friendly smile & footer grin */}
+      {/* Friendly LED smile & joyful footer grin */}
       <path
         className="fx-smile"
-        d="M49 74q11 10 22 0"
+        d="M60 90q10 7 20 0"
         fill="none"
-        stroke="#132321"
-        strokeWidth="3.2"
+        style={{ stroke: 'var(--hi)' }}
+        strokeWidth="2.8"
         strokeLinecap="round"
       />
       <g className="fx-grin">
         <path
-          d="M44 72q16 20 32 0Z"
-          fill="#132321"
-          stroke="#132321"
-          strokeWidth="2.4"
-          strokeLinejoin="round"
+          d="M54 87q16 14 32 0Z"
+          style={{ fill: 'var(--hi)' }}
         />
-        <path d="M51 77q9 7 18 0" fill="var(--coral)" />
+        <path d="M61 91q9 5 18 0" fill="var(--coral)" />
       </g>
 
-      {/* Corner sparkle */}
+      {/* Scholar's Mortarboard Graduation Cap perched above head */}
+      <g aria-hidden="true">
+        {/* Cap crown band */}
+        <path
+          d="M42 42H98V52H42Z"
+          style={{ fill: 'var(--teal)' }}
+          stroke="var(--ink)"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+        {/* Wide mortarboard diamond slab */}
+        <path
+          d="M70 16L124 34L70 50L16 34Z"
+          style={{ fill: 'var(--ink)' }}
+          stroke="var(--ink)"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+        {/* Subtle highlight edge on cap */}
+        <path
+          d="M32 34L70 21L108 34"
+          fill="none"
+          stroke="var(--paper)"
+          strokeWidth="1.6"
+          opacity="0.28"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Tassel string draping cleanly off right corner */}
+        <path
+          d="M70 33L110 40L116 56"
+          fill="none"
+          style={{ stroke: 'var(--coral)' }}
+          strokeWidth="2.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="70" cy="33" r="4.2" style={{ fill: 'var(--coral)' }} stroke="var(--ink)" strokeWidth="2" />
+        {/* Tassel fringe */}
+        <path
+          d="M116 55L112 66H120Z"
+          style={{ fill: 'var(--coral)' }}
+          stroke="var(--ink)"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+      </g>
+
+      {/* Tiny warm idea spark above cap corner */}
       <use
-        className="fx-spark"
+        className="fx-spark fx-twinkle"
         href="#i-spark"
-        x="104"
-        y="-4"
-        width="20"
-        height="20"
+        x="114"
+        y="4"
+        width="18"
+        height="18"
         style={{ color: 'var(--butter)' }}
       />
     </svg>

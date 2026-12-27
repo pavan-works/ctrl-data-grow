@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { HUB_TEASERS, PARTNERSHIPS, WHY_LEARN_ITEMS } from '../data/cdg';
 import { parseInternalHref, type RoutePath } from '../utils/cdg';
+import { HubBookplateArt, WhyPillarIcon } from './ScholarMotifs';
 
 interface ReviewsAndPricingProps {
   onNavigate: (path: RoutePath, hash?: string) => void;
@@ -180,8 +181,8 @@ export function ReviewsAndPricing({ onNavigate }: ReviewsAndPricingProps) {
                     </p>
                     <a
                       className={plan.hi ? 'btn' : 'btn btn--ghost'}
-                      href="#plan"
-                      onClick={(e) => handleLinkClick(e, '#plan')}
+                      href={plan.href}
+                      onClick={(e) => handleLinkClick(e, plan.href)}
                     >
                       {plan.cta}
                       <span className="btn__ic">
@@ -224,8 +225,9 @@ export function ReviewsAndPricing({ onNavigate }: ReviewsAndPricingProps) {
           </div>
 
           <ul className="cdg-why-grid" data-reveal="stagger">
-            {WHY_LEARN_ITEMS.map((item) => (
+            {WHY_LEARN_ITEMS.map((item, i) => (
               <li key={item.title} className="cdg-why-card">
+                <WhyPillarIcon index={i} />
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </li>
@@ -239,6 +241,7 @@ export function ReviewsAndPricing({ onNavigate }: ReviewsAndPricingProps) {
                 className="cdg-hub-card"
                 style={{ '--tone': hub.tone } as CSSProperties}
               >
+                <HubBookplateArt route={hub.route} variant="watermark" />
                 <p className="eyebrow">{hub.eyebrow}</p>
                 <h3>{hub.title}</h3>
                 <p>{hub.text}</p>

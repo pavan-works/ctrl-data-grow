@@ -74,7 +74,7 @@ export const DOMAINS = [
     meta: 'Lab / Talk',
     cta: 'Plan session',
     aria: 'Plan an AI and Agentic AI session',
-    href: '#plan',
+    href: '/planner',
   },
   {
     no: '02',
@@ -102,7 +102,7 @@ export const DOMAINS = [
     meta: 'Guided lab',
     cta: 'Plan session',
     aria: 'Plan a Business Intelligence session',
-    href: '#plan',
+    href: '/planner',
   },
   {
     no: '04',
@@ -116,7 +116,7 @@ export const DOMAINS = [
     meta: 'Deep dive',
     cta: 'Plan session',
     aria: 'Plan a Distributed Systems session',
-    href: '#plan',
+    href: '/planner',
   },
   {
     no: '05',
@@ -130,7 +130,7 @@ export const DOMAINS = [
     meta: 'Tech talk',
     cta: 'Plan session',
     aria: 'Plan a Platform Engineering session',
-    href: '#plan',
+    href: '/planner',
   },
   {
     no: '06',
@@ -144,7 +144,7 @@ export const DOMAINS = [
     meta: 'Custom cohort',
     cta: 'Plan session',
     aria: 'Plan a Modern Tech Stacks session',
-    href: '#plan',
+    href: '/planner',
   },
 ];
 
@@ -491,8 +491,9 @@ export const PARTNERSHIPS = [
     totalLabel: 'Engagement',
     totalValue: 'Scope confirmed on call',
     cta: 'Plan a campus session',
+    href: '/planner',
     hi: false,
-    emo: '#e-smile',
+    emo: '#e-book',
   },
   {
     no: 'No. 0002',
@@ -513,8 +514,9 @@ export const PARTNERSHIPS = [
     totalLabel: 'Format',
     totalValue: 'Tailored by city & scope',
     cta: 'Discuss sponsorship',
+    href: '#contact',
     hi: true,
-    emo: '#e-love',
+    emo: '#e-bulb',
   },
   {
     no: 'No. 0003',
@@ -534,8 +536,9 @@ export const PARTNERSHIPS = [
     totalLabel: 'Hubs',
     totalValue: 'Vizag · Hyd · Blr',
     cta: 'Partner with us',
+    href: '#contact',
     hi: false,
-    emo: '#e-laugh',
+    emo: '#e-cap',
   },
 ];
 

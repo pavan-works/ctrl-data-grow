@@ -1,4 +1,5 @@
 import { CDG_IMAGES, TRUST_ITEMS } from '../data/cdg';
+import { CDG_CONTACT } from '../data/contact';
 import { SafeImage } from './SafeImage';
 
 export function TrustAndStatement() {
@@ -7,11 +8,11 @@ export function TrustAndStatement() {
       <section className="trust" aria-label="Core offerings">
         <div className="trust__row" data-marquee>
           <ul className="trust__track">
-            {TRUST_ITEMS.map((item) => (
+            {TRUST_ITEMS.map((item, i) => (
               <li key={item}>
                 {item}
                 <svg aria-hidden="true">
-                  <use href="#i-spark" />
+                  <use href={['#m-book', '#m-bulb', '#m-node', '#m-cap'][i % 4]} />
                 </svg>
               </li>
             ))}
@@ -53,8 +54,10 @@ export function TrustAndStatement() {
                 CDG
               </span>
               <p>
-                <b>Ctrl+Data+Grow Initiative</b>
-                <span>Founder statement &amp; photo pending</span>
+                <b>{CDG_CONTACT.founder}</b>
+                <span>
+                  {CDG_CONTACT.founderRole}, {CDG_CONTACT.organization} · Portrait pending
+                </span>
               </p>
             </div>
             <a className="btn btn--ghost" href="#process">
@@ -68,153 +71,89 @@ export function TrustAndStatement() {
           </div>
         </div>
 
-        {/* Data-pipeline capsule squeezing the striped signal ribbon */}
+        {/* Architect's drafting pencil sketching the learning journey ribbon */}
         <div className="paste" data-paste aria-hidden="true">
           <svg viewBox="0 0 1440 250">
-            <defs>
-              <clipPath id="pipe-shape">
-                <path d="M44-30C110-36 170-40 214-41V41C170 40 110 36 44 30Z" />
-              </clipPath>
-            </defs>
+            {/* Editorial ink-and-gold scholar's path */}
             <path
               className="paste__l"
               pathLength={1}
               d="M-70 96C90 20 210 30 340 104S600 214 760 132 990 34 1120 118"
-              strokeWidth="43"
+              strokeWidth="12"
               style={{ stroke: 'var(--ink)' }}
             />
             <path
               className="paste__l"
               pathLength={1}
               d="M-70 96C90 20 210 30 340 104S600 214 760 132 990 34 1120 118"
-              strokeWidth="38"
-              style={{ stroke: '#fff' }}
+              strokeWidth="7"
+              style={{ stroke: 'var(--teal)' }}
             />
             <path
               className="paste__l"
               pathLength={1}
               d="M-70 96C90 20 210 30 340 104S600 214 760 132 990 34 1120 118"
-              strokeWidth="24"
-              style={{ stroke: 'var(--hi)' }}
+              strokeWidth="2.2"
+              style={{ stroke: 'var(--butter)' }}
             />
-            <path
-              className="paste__l"
-              pathLength={1}
-              d="M-70 96C90 20 210 30 340 104S600 214 760 132 990 34 1120 118"
-              strokeWidth="13"
-              style={{ stroke: '#fff' }}
-            />
-            <path
-              className="paste__l"
-              pathLength={1}
-              d="M-70 96C90 20 210 30 340 104S600 214 760 132 990 34 1120 118"
-              strokeWidth="5"
-              style={{ stroke: 'var(--coral)' }}
-            />
+            {/* Crafted drafting pencil drawing forward along the path */}
             <g className="paste__tube">
-              <g transform="rotate(-24)">
-                <g className="paste__body">
-                  <path
-                    d="M44-30C110-36 170-40 214-41V41C170 40 110 36 44 30Z"
-                    style={{ fill: 'var(--paper)' }}
-                  />
-                  <g clipPath="url(#pipe-shape)">
-                    <rect
-                      x="70"
-                      y="-45"
-                      width="112"
-                      height="90"
-                      style={{ fill: 'var(--teal)' }}
-                    />
-                    <rect
-                      x="60"
-                      y="-45"
-                      width="5"
-                      height="90"
-                      style={{ fill: 'var(--coral)' }}
-                    />
-                    <rect
-                      x="187"
-                      y="-45"
-                      width="5"
-                      height="90"
-                      style={{ fill: 'var(--coral)' }}
-                    />
-                    <path
-                      d="M44 18H214M44 24H214M44 30H214M44 36H214"
-                      style={{ stroke: 'var(--ink)' }}
-                      strokeWidth="1.4"
-                      opacity=".22"
-                    />
-                    <path
-                      d="M52-20C110-26 160-29 206-30"
-                      fill="none"
-                      stroke="#fff"
-                      strokeWidth="5"
-                      strokeLinecap="round"
-                      opacity=".55"
-                    />
-                  </g>
-                  <path
-                    className="paste__o"
-                    d="M44-30C110-36 170-40 214-41V41C170 40 110 36 44 30Z"
-                  />
-                  <rect
-                    x="214"
-                    y="-43"
-                    width="17"
-                    height="86"
-                    rx="3"
-                    style={{ fill: 'var(--hi)' }}
-                  />
-                  <path
-                    className="paste__o"
-                    d="M220-36V36M225.5-36V36"
-                    strokeWidth="1.6"
-                    opacity=".5"
-                  />
-                  <rect
-                    className="paste__o"
-                    x="214"
-                    y="-43"
-                    width="17"
-                    height="86"
-                    rx="3"
-                  />
-                  <use
-                    href="#i-cdg"
-                    x="80"
-                    y="-10"
-                    width="17"
-                    height="17"
-                    style={{ color: 'var(--hi)' }}
-                  />
-                  <text className="paste__label" x="101" y="5">
-                    data flow
-                  </text>
-                </g>
+              <g className="paste__body" transform="rotate(-24)">
+                {/* Graphite tip meeting the drawn line */}
+                <path d="M0 0L12 -5V5Z" style={{ fill: 'var(--ink)' }} />
+                {/* Sharpened wood cone */}
                 <path
-                  className="paste__o"
-                  d="M24-13 44-30V30L24 13Z"
-                  style={{ fill: 'var(--hi)' }}
+                  d="M0 0L32 -14V14Z"
+                  style={{ fill: 'var(--paper)' }}
+                  stroke="var(--ink)"
+                  strokeWidth="2.4"
+                  strokeLinejoin="round"
                 />
+                <path d="M0 0L11 -4.8V4.8Z" style={{ fill: 'var(--ink)' }} />
+                {/* Painted hexagonal pencil barrel */}
                 <rect
-                  className="paste__o"
-                  x="12"
+                  x="32"
                   y="-14"
-                  width="13"
+                  width="124"
                   height="28"
-                  rx="3"
-                  style={{ fill: 'var(--paper)' }}
+                  style={{ fill: 'var(--butter)' }}
+                  stroke="var(--ink)"
+                  strokeWidth="2.4"
+                  strokeLinejoin="round"
                 />
+                {/* Top & bottom bevel shading lines */}
+                <path d="M32 -5H156M32 5H156" stroke="var(--ink)" strokeWidth="1.4" opacity="0.28" />
+                {/* Crisp subtle brand band on pencil */}
                 <rect
-                  className="paste__o"
-                  x="0"
-                  y="-9"
-                  width="13"
-                  height="18"
-                  rx="3"
+                  x="64"
+                  y="-14"
+                  width="64"
+                  height="28"
+                  style={{ fill: 'var(--teal)' }}
+                  stroke="var(--ink)"
+                  strokeWidth="2.2"
+                />
+                <text className="paste__label" x="76" y="5">
+                  learn
+                </text>
+                {/* Metal ferrule */}
+                <rect
+                  x="156"
+                  y="-14"
+                  width="18"
+                  height="28"
                   style={{ fill: 'var(--paper)' }}
+                  stroke="var(--ink)"
+                  strokeWidth="2.4"
+                />
+                <path d="M162 -14V14M168 -14V14" stroke="var(--ink)" strokeWidth="1.3" opacity="0.4" />
+                {/* Soft coral eraser cap */}
+                <path
+                  d="M174 -14H188C194 -14 198 -9 198 0C198 9 194 14 188 14H174Z"
+                  style={{ fill: 'var(--coral)' }}
+                  stroke="var(--ink)"
+                  strokeWidth="2.4"
+                  strokeLinejoin="round"
                 />
               </g>
             </g>

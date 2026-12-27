@@ -276,8 +276,8 @@ export function Header({ onNavigate }: HeaderProps) {
           </a>
           <a
             className="nav__book"
-            href="/#plan"
-            onClick={(e) => handleLink(e, '/', 'plan')}
+            href="/planner"
+            onClick={(e) => handleLink(e, '/planner')}
           >
             Plan a session
           </a>
@@ -334,8 +334,8 @@ export function Header({ onNavigate }: HeaderProps) {
 
         <a
           className="btn"
-          href="/#plan"
-          onClick={(e) => handleLink(e, '/', 'plan')}
+          href="/planner"
+          onClick={(e) => handleLink(e, '/planner')}
         >
           Plan a session
           <span className="btn__ic">

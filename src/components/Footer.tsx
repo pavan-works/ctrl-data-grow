@@ -16,7 +16,7 @@ export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer className="foot">
       <div className="wrap">
-        <div className="fx-tooth foot__tooth" data-mascot aria-hidden="true">
+        <div className="fx-mascot foot__mascot" data-mascot aria-hidden="true">
           <CdgMascotSvg idPrefix="ft" />
         </div>
         <h2 className="foot__big">
@@ -25,9 +25,9 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="foot__row">
           <a
             className="spin"
-            href="#plan"
+            href="/planner"
             aria-label="Plan a campus session"
-            onClick={(e) => handleLinkClick(e, '#plan')}
+            onClick={(e) => handleLinkClick(e, '/planner')}
           >
             <svg className="spin__ring" viewBox="0 0 136 136" aria-hidden="true">
               <path
@@ -127,7 +127,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <a href="#top" onClick={(e) => handleLinkClick(e, '#top')}>
               Back to top
             </a>
-            <a href="#plan" onClick={(e) => handleLinkClick(e, '#plan')}>
+            <a href="/planner" onClick={(e) => handleLinkClick(e, '/planner')}>
               Plan a session
             </a>
           </p>

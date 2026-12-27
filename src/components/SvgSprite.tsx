@@ -90,53 +90,89 @@ export function SvgSprite() {
           />
           <rect x="14" y="34" width="12" height="3" rx="1.5" fill="#6f7a80" opacity=".45" />
         </symbol>
-        <symbol id="e-smile" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="46" fill="var(--paper)" stroke="currentColor" strokeWidth="4" />
-          <circle cx="35" cy="44" r="5" fill="currentColor" />
-          <circle cx="65" cy="44" r="5" fill="currentColor" />
+        {/* Unified Ctrl+Data+Grow Educational Pillar Medallions (replace old smiley emojis) */}
+        <symbol id="e-book" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="var(--paper)" stroke="currentColor" strokeWidth="4" />
           <path
-            d="M34 61q16 14 32 0"
-            fill="none"
+            d="M22 33h22a6 6 0 0 1 6 6v31a5 5 0 0 0-5-4H22Z"
+            fill="var(--mint)"
             stroke="currentColor"
-            strokeWidth="4.5"
-            strokeLinecap="round"
-          />
-        </symbol>
-        <symbol id="e-love" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="46" fill="var(--paper)" stroke="currentColor" strokeWidth="4" />
-          <path
-            d="M27 42l8-8 8 8M57 42l8-8 8 8"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="4.5"
-            strokeLinecap="round"
+            strokeWidth="3.8"
             strokeLinejoin="round"
           />
           <path
-            d="M34 61q16 16 32 0"
-            fill="none"
+            d="M78 33H56a6 6 0 0 0-6 6v31a5 5 0 0 1 5-4h23Z"
+            fill="var(--paper)"
             stroke="currentColor"
-            strokeWidth="4.5"
-            strokeLinecap="round"
-          />
-        </symbol>
-        <symbol id="e-laugh" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="46" fill="var(--paper)" stroke="currentColor" strokeWidth="4" />
-          <path
-            d="M28 41q7-8 14 0M58 41q7-8 14 0"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="4.5"
-            strokeLinecap="round"
-          />
-          <path
-            d="M31 57h38c0 16-10 22-19 22s-19-6-19-22Z"
-            fill="var(--coral)"
-            stroke="currentColor"
-            strokeWidth="4"
+            strokeWidth="3.8"
             strokeLinejoin="round"
           />
+          <path d="M30 45h12M30 54h10M58 45h12M58 54h10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" opacity="0.55" />
+          <path d="M50 38v38l-5-4-5 4V66" fill="var(--coral)" stroke="currentColor" strokeWidth="2.8" strokeLinejoin="round" />
         </symbol>
+        <symbol id="e-bulb" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="var(--paper)" stroke="currentColor" strokeWidth="4" />
+          <path
+            d="M37 61c-6-4-8-10-8-16a21 21 0 1 1 42 0c0 6-2 12-8 16l-2.5 8h-21Z"
+            fill="var(--butter)"
+            stroke="currentColor"
+            strokeWidth="3.8"
+            strokeLinejoin="round"
+          />
+          <path d="M41 75h18M45 82h10" stroke="currentColor" strokeWidth="3.8" strokeLinecap="round" />
+          <path d="M44 63V48l6-7 6 7v15" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M50 15v5M26 24l3.5 3.5M74 24l-3.5 3.5" stroke="var(--coral)" strokeWidth="3.6" strokeLinecap="round" />
+        </symbol>
+        <symbol id="e-node" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="var(--paper)" stroke="currentColor" strokeWidth="4" />
+          {/* Dual-hemisphere synaptic brain constellation */}
+          <path
+            d="M49 27c-14 0-22 10-22 22s8 24 22 24V27Z"
+            fill="var(--sky)"
+            stroke="currentColor"
+            strokeWidth="3.6"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M51 27c14 0 22 10 22 22s-8 24-22 24V27Z"
+            fill="var(--mint)"
+            stroke="currentColor"
+            strokeWidth="3.6"
+            strokeLinejoin="round"
+          />
+          <path d="M36 40l13 10M35 58l14-8M64 40L51 50M65 58l-14-8" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
+          <circle cx="36" cy="40" r="4" fill="var(--coral)" stroke="currentColor" strokeWidth="2.4" />
+          <circle cx="64" cy="40" r="4" fill="var(--butter)" stroke="currentColor" strokeWidth="2.4" />
+          <circle cx="50" cy="50" r="4.8" fill="var(--paper)" stroke="currentColor" strokeWidth="2.8" />
+        </symbol>
+        <symbol id="e-cap" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="var(--paper)" stroke="currentColor" strokeWidth="4" />
+          <path d="M31 49h38v14c-11 6-27 6-38 0Z" fill="var(--teal)" stroke="currentColor" strokeWidth="3.6" strokeLinejoin="round" />
+          <path d="M50 26l32 14-32 14-32-14Z" fill="var(--ink)" stroke="currentColor" strokeWidth="3.6" strokeLinejoin="round" />
+          <path d="M50 40l25 10v16" fill="none" stroke="var(--coral)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="75" cy="68" r="4.5" fill="var(--coral)" stroke="currentColor" strokeWidth="2.2" />
+        </symbol>
+
+        {/* Minimal marquee separator glyphs representing Learn · Imagine · Think · Mentor */}
+        <symbol id="m-book" viewBox="0 0 24 24">
+          <path d="M3 6h7a2 2 0 0 1 2 2v10a2 2 0 0 0-2-1.5H3Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M21 6h-7a2 2 0 0 0-2 2v10a2 2 0 0 1 2-1.5h7Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+        </symbol>
+        <symbol id="m-bulb" viewBox="0 0 24 24">
+          <path d="M9 17c-2.5-1.5-3.5-3.8-3.5-6.5a6.5 6.5 0 1 1 13 0c0 2.7-1 5-3.5 6.5l-1 2.5h-4Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M10 22h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </symbol>
+        <symbol id="m-node" viewBox="0 0 24 24">
+          <circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" strokeWidth="2" />
+          <circle cx="18" cy="7" r="2.5" fill="none" stroke="currentColor" strokeWidth="2" />
+          <circle cx="18" cy="17" r="2.5" fill="none" stroke="currentColor" strokeWidth="2" />
+          <path d="M8.5 11L15.5 8M8.5 13L15.5 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </symbol>
+        <symbol id="m-cap" viewBox="0 0 24 24">
+          <path d="M12 4L22 9l-10 5L2 9Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M6 11v5c3.5 2.5 8.5 2.5 12 0v-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </symbol>
+
         <symbol id="i-plus" viewBox="0 0 24 24">
           <path
             d="M12 5v14M5 12h14"

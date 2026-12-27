@@ -1,60 +1,138 @@
 import { CDG_IMAGES, HERO_SIDES } from '../data/cdg';
+import { type RoutePath } from '../utils/cdg';
 import { CdgMascotSvg } from './CdgMascot';
 import { SafeImage } from './SafeImage';
 
-export function Hero() {
+interface HeroProps {
+  onNavigate: (path: RoutePath, hash?: string) => void;
+}
+
+export function Hero({ onNavigate }: HeroProps) {
   return (
     <section className="hero" data-hero>
       <div className="hero__stage">
         <div className="hero__fx" data-fx aria-hidden="true">
           <div className="fx-item fx-rings" />
 
-          <div className="fx-item fx-tooth" data-depth=".03">
+          <div className="fx-item fx-mascot" data-depth=".03">
             <CdgMascotSvg idPrefix="fx" />
           </div>
 
-          {/* Floating stylus & terminal keycap prop replacing the toothbrush */}
+          {/* Floating open field notebook, idea lightbulb sketch & drafting pencil */}
           <div className="fx-item fx-brush" data-depth="-.024">
             <div className="fx-brush__in">
-              <svg viewBox="0 0 210 110" overflow="visible">
-                <g transform="rotate(-10 105 55)">
+              <svg viewBox="0 0 228 156" overflow="visible">
+                <g>
+                  {/* Soft offset shadow */}
                   <rect
-                    x="16"
-                    y="44"
-                    width="126"
-                    height="22"
-                    rx="11"
-                    style={{ fill: 'var(--hi)' }}
+                    x="18"
+                    y="28"
+                    width="178"
+                    height="112"
+                    rx="14"
+                    style={{ fill: 'var(--teal)' }}
+                    opacity="0.16"
                   />
-                  <rect className="fx-o" x="16" y="44" width="126" height="22" rx="11" />
-                  <circle cx="38" cy="55" r="2.6" fill="var(--ink)" />
-                  <circle cx="50" cy="55" r="2.6" fill="var(--ink)" />
-                  <circle cx="62" cy="55" r="2.6" fill="var(--ink)" />
+                  {/* Hardcover cloth binding */}
                   <rect
-                    x="138"
-                    y="32"
-                    width="46"
-                    height="46"
-                    rx="12"
+                    x="12"
+                    y="22"
+                    width="178"
+                    height="112"
+                    rx="14"
+                    style={{ fill: 'var(--teal)' }}
+                    stroke="var(--ink)"
+                    strokeWidth="2.4"
+                  />
+                  {/* Left & right open pages */}
+                  <path
+                    d="M20 30H96C99 30 101 32 101 36V124C92 121 38 121 20 124Z"
                     style={{ fill: 'var(--paper)' }}
-                  />
-                  <rect className="fx-o" x="138" y="32" width="46" height="46" rx="12" />
-                  <path
-                    d="M152 49l8 6-8 6M164 62h9"
-                    fill="none"
-                    stroke="var(--accent-ink)"
-                    strokeWidth="3.2"
-                    strokeLinecap="round"
+                    stroke="var(--ink)"
+                    strokeWidth="2.2"
                     strokeLinejoin="round"
                   />
                   <path
-                    d="M128 24l12-4 2 10"
-                    fill="none"
-                    stroke="var(--coral)"
-                    strokeWidth="2.8"
-                    strokeLinecap="round"
+                    d="M182 30H106C103 30 101 32 101 36V124C110 121 164 121 182 124Z"
+                    style={{ fill: 'var(--paper)' }}
+                    stroke="var(--ink)"
+                    strokeWidth="2.2"
                     strokeLinejoin="round"
                   />
+                  {/* Coral bookmark ribbon */}
+                  <path
+                    d="M101 118V146L95 141L89 146V118Z"
+                    style={{ fill: 'var(--coral)' }}
+                    stroke="var(--ink)"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                  />
+                  {/* Left page: ruled notebook lines & mini geometric study mark */}
+                  <path
+                    d="M34 50H84M34 64H78M34 78H86M34 92H72M34 106H62"
+                    fill="none"
+                    style={{ stroke: 'var(--ink)' }}
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    opacity="0.28"
+                  />
+                  <circle cx="78" cy="105" r="7" style={{ fill: 'var(--hi)' }} stroke="var(--ink)" strokeWidth="1.8" />
+
+                  {/* Right page: warm lightbulb idea sketch */}
+                  <g transform="translate(141 74)">
+                    {/* Soft glowing halo */}
+                    <circle cx="0" cy="-6" r="23" style={{ fill: 'var(--butter)' }} opacity="0.55" />
+                    {/* Idea rays */}
+                    <path
+                      d="M0 -34V-28M-22 -24L-18 -20M22 -24L18 -20M-28 -6H-22M28 -6H22"
+                      fill="none"
+                      style={{ stroke: 'var(--coral)' }}
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                    />
+                    {/* Bulb glass */}
+                    <path
+                      d="M-11 10C-15 6 -16 0 -16 -6A16 16 0 1 1 16 -6C16 0 15 6 11 10L9 16H-9Z"
+                      style={{ fill: 'var(--hi)' }}
+                      stroke="var(--ink)"
+                      strokeWidth="2.2"
+                      strokeLinejoin="round"
+                    />
+                    {/* Filament */}
+                    <path
+                      d="M-4 14V4L0 -2L4 4V14"
+                      fill="none"
+                      stroke="var(--ink)"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    {/* Bulb screw base */}
+                    <rect
+                      x="-7"
+                      y="16"
+                      width="14"
+                      height="9"
+                      rx="3"
+                      style={{ fill: 'var(--teal)' }}
+                      stroke="var(--ink)"
+                      strokeWidth="2"
+                    />
+                  </g>
+
+                  {/* Architect's drafting pencil resting across upper corner */}
+                  <g transform="translate(154 24) rotate(-36)">
+                    {/* Eraser */}
+                    <rect x="-12" y="-7" width="16" height="14" rx="4" style={{ fill: 'var(--coral)' }} stroke="var(--ink)" strokeWidth="2" />
+                    {/* Metal ferrule */}
+                    <rect x="0" y="-7" width="10" height="14" style={{ fill: 'var(--paper)' }} stroke="var(--ink)" strokeWidth="2" />
+                    {/* Barrel */}
+                    <rect x="10" y="-7" width="54" height="14" style={{ fill: 'var(--butter)' }} stroke="var(--ink)" strokeWidth="2" />
+                    <path d="M10 0H64" stroke="var(--ink)" strokeWidth="1.2" opacity="0.28" />
+                    {/* Sharpened wood tip */}
+                    <path d="M64 -7L82 0L64 7Z" style={{ fill: 'var(--paper)' }} stroke="var(--ink)" strokeWidth="2" strokeLinejoin="round" />
+                    <path d="M75 -2.7L82 0L75 2.7Z" style={{ fill: 'var(--ink)' }} />
+                  </g>
                 </g>
               </svg>
             </div>
@@ -94,7 +172,14 @@ export function Hero() {
               verified senior engineers for talks, workshops, labs, and hackathons.
             </p>
             <div className="hero__btns">
-              <a className="btn" href="#plan">
+              <a
+                className="btn"
+                href="/planner"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/planner');
+                }}
+              >
                 Plan a session
                 <span className="btn__ic">
                   <svg aria-hidden="true">

@@ -50,6 +50,7 @@ export default function App() {
     setMeta('meta[name="description"]', 'content', meta.description);
     setMeta('meta[property="og:title"]', 'content', meta.title);
     setMeta('meta[property="og:description"]', 'content', meta.description);
+    setMeta('meta[property="og:url"]', 'content', meta.canonical);
     setMeta('meta[name="twitter:title"]', 'content', meta.title);
     setMeta('meta[name="twitter:description"]', 'content', meta.description);
     setMeta('link[rel="canonical"]', 'href', meta.canonical);
@@ -76,7 +77,8 @@ export default function App() {
       const targetUrl = hash ? `${path}#${hash}` : path;
       const sameRoute = path === route;
 
-      if (window.location.pathname !== path || (hash && window.location.hash !== `#${hash}`)) {
+      const currentFull = `${window.location.pathname}${window.location.hash}`;
+      if (currentFull !== targetUrl) {
         window.history.pushState({}, '', targetUrl);
       }
 
@@ -108,10 +110,10 @@ export default function App() {
       <Header onNavigate={navigate} />
       {route === '/' ? (
         <main id="top">
-          <Hero />
+          <Hero onNavigate={navigate} />
           <TrustAndStatement />
-          <Treatments />
-          <Whitening />
+          <Treatments onNavigate={navigate} />
+          <Whitening onNavigate={navigate} />
           <CareAndVisit />
           <ResultsAndTeam />
           <ReviewsAndPricing onNavigate={navigate} />

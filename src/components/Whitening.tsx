@@ -1,11 +1,15 @@
 import { useState, type CSSProperties } from 'react';
 import { OUTCOME_STAGES } from '../data/cdg';
-import { computeStageLifts } from '../utils/cdg';
+import { computeStageLifts, type RoutePath } from '../utils/cdg';
+
+interface WhiteningProps {
+  onNavigate: (path: RoutePath, hash?: string) => void;
+}
 
 // Preserves the exact interactive before/after range slider & 8-stage lift bar.
 // Visual contrast is conceptual (Theory -> Production Readiness) pending Gate G1 final sign-off.
-export function Whitening() {
-  const [pos, setPos] = useState(86);
+export function Whitening({ onNavigate }: WhiteningProps) {
+  const [pos, setPos] = useState(50);
   const lifts = computeStageLifts(pos, OUTCOME_STAGES.length);
 
   return (
@@ -23,21 +27,34 @@ export function Whitening() {
           <div className="shade" data-reveal>
             <ol
               className="shade__bar"
-              aria-label="Progression guide from theory to production readiness"
+              aria-label="Ascending growth curve from classroom theory to production readiness"
             >
               {OUTCOME_STAGES.map((s, i) => (
                 <li
                   key={s.color}
-                  style={{ '--c': s.color, '--lift': lifts[i] } as CSSProperties}
+                  style={
+                    {
+                      '--c': s.color,
+                      '--lift': lifts[i],
+                      '--bar-h': `${18 + i * 6}px`,
+                    } as CSSProperties
+                  }
                   data-tag={s.tag}
                 />
               ))}
             </ol>
             <p className="shade__note">
-              Concept slot pending final learning-outcomes visual specification.
+              Drag the divider to compare classroom theory against practitioner-led habits.
             </p>
           </div>
-          <a className="btn" href="#plan">
+          <a
+            className="btn"
+            href="/planner"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/planner');
+            }}
+          >
             Plan a campus lab
             <span className="btn__ic">
               <svg aria-hidden="true">
@@ -55,6 +72,19 @@ export function Whitening() {
         >
           <div className="compare__before cdg-outcome-canvas cdg-outcome-canvas--before">
             <div className="cdg-outcome-box">
+              <svg
+                className="cdg-outcome-glyph"
+                viewBox="0 0 40 40"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M5 10h11a4 4 0 0 1 4 4v18a3 3 0 0 0-3-3H5Z" />
+                <path d="M35 10H24a4 4 0 0 0-4 4v18a3 3 0 0 1 3-3h12Z" />
+              </svg>
               <p className="cdg-outcome-kicker">Before · Classroom baseline</p>
               <h3>Isolated concepts &amp; static slides</h3>
               <ul className="cdg-outcome-lines">
@@ -64,7 +94,7 @@ export function Whitening() {
                 </li>
                 <li>
                   <span className="cdg-outcome-dot" aria-hidden="true" />
-                  Toy datasets &amp; textbook schemas
+                  Textbook schemas &amp; simplified datasets
                 </li>
                 <li>
                   <span className="cdg-outcome-dot" aria-hidden="true" />
@@ -76,8 +106,17 @@ export function Whitening() {
 
           <div className="compare__after cdg-outcome-canvas cdg-outcome-canvas--after">
             <div className="cdg-outcome-box">
+              <span className="cdg-brain-badge cdg-brain-badge--outcome" aria-hidden="true">
+                <img
+                  src="/assets/aistudio/image_9cb3b229.png"
+                  alt=""
+                  width={54}
+                  height={54}
+                  loading="lazy"
+                />
+              </span>
               <p className="cdg-outcome-kicker">After · Practitioner-led</p>
-              <h3>Architecture thinking &amp; real workflows</h3>
+              <h3>Applied engineering &amp; idea-to-build craft</h3>
               <ul className="cdg-outcome-lines">
                 <li>
                   <span className="cdg-outcome-dot" aria-hidden="true" />
@@ -89,7 +128,7 @@ export function Whitening() {
                 </li>
                 <li>
                   <span className="cdg-outcome-dot" aria-hidden="true" />
-                  Curated micro-resources &amp; clear next steps
+                  Curated reading guides &amp; build milestones
                 </li>
               </ul>
             </div>

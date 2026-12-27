@@ -34,7 +34,7 @@ export const ROUTE_META: Record<RoutePath, RouteMeta> = {
   '/': {
     title: 'Ctrl+Data+Grow — Bridging Campus Talent & Industry Leaders',
     description:
-      'Connecting technical colleges, universities, and student chapters across Visakhapatnam, Hyderabad, and Bengaluru with verified senior industry leaders for talks, workshops, labs, and hackathons.',
+      'Connecting engineering colleges across Visakhapatnam, Hyderabad, and Bengaluru with senior industry leaders for talks, labs, and hackathons.',
     canonical: 'https://ctrldatagrow.in/',
   },
   '/planner': {

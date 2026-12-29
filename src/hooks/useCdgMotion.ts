@@ -1227,6 +1227,7 @@ export function useCdgMotion(route: RoutePath) {
           { passive: true },
         );
         whileSeen(b, (_v, dv, k, t) => {
+          const limit = b.offsetWidth < 240 ? 1 : 1.8;
           w +=
             (-a * 0.011 +
               gsap.utils.clamp(-6, 6, dv) * 0.008 * reach +
@@ -1234,8 +1235,8 @@ export function useCdgMotion(route: RoutePath) {
             k;
           w *= Math.pow(0.965, k);
           a += w * k;
-          if (Math.abs(a) > 7) {
-            a = Math.sign(a) * 7;
+          if (Math.abs(a) > limit) {
+            a = Math.sign(a) * limit;
             w *= -0.25;
           }
           if (Math.abs(a - shown) > 0.015) {
@@ -1243,6 +1244,17 @@ export function useCdgMotion(route: RoutePath) {
             body.style.setProperty('--a', a.toFixed(2));
           }
         });
+      });
+
+      // Award ribbons slide out once in view
+      $$('.ribbons').forEach((ribbons) => {
+        onEnter(
+          ribbons,
+          () => {
+            ribbons.classList.add('ribbons--out');
+          },
+          'top 88%',
+        );
       });
 
       // Thought-to-Action Conduit: flowing knowledge line threading mentor lanyards
@@ -1268,22 +1280,15 @@ export function useCdgMotion(route: RoutePath) {
           '<defs><clipPath id="rope-brain-clip"><circle cx="62" cy="24" r="42"/></clipPath></defs>' +
           '<g class="rope__box">' +
           '<g transform="translate(-8 -62)">' +
-          // Ambient sunlit halo & crisp circular white medallion so artwork reads cleanly on all 5 themes
           '<circle cx="62" cy="24" r="51" style="fill:var(--butter)" opacity="0.24"/>' +
           '<circle cx="62" cy="24" r="44" fill="#ffffff" stroke="var(--ink)" stroke-width="2.2"/>' +
-          // Brain-lightbulb artwork clipped tightly inside the circular medallion
-          '<image href="/assets/aistudio/image_9cb3b229.png" x="18" y="-20" width="88" height="88" preserveAspectRatio="xMidYMid slice" clip-path="url(#rope-brain-clip)"/>' +
+          '<image href="/images/mentors/mentorship-crest.webp" x="18" y="-20" width="88" height="88" preserveAspectRatio="xMidYMid slice" clip-path="url(#rope-brain-clip)"/>' +
           '<circle cx="62" cy="24" r="42" fill="none" stroke="var(--teal)" stroke-width="1.3" opacity="0.35"/>' +
-          // Open hardcover book foundation cradling the creative mind crest
           '<path d="M12 64H56C59.5 64 62 66.5 62 70V92C52 87 26 87 12 92Z" style="fill:var(--paper)" stroke="var(--ink)" stroke-width="2.1" stroke-linejoin="round"/>' +
           '<path d="M112 64H68C64.5 64 62 66.5 62 70V92C72 87 98 87 112 92Z" style="fill:var(--paper)" stroke="var(--ink)" stroke-width="2.1" stroke-linejoin="round"/>' +
-          // Subtle book cover edge underneath
           '<path d="M8 90C24 85 50 85 62 93C74 85 100 85 116 90L114 95C100 90 74 90 62 98C50 90 24 90 10 95Z" style="fill:var(--teal)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>' +
-          // Delicate ruled page lines
           '<path d="M22 73H51M22 81H47M73 73H102M77 81H102" fill="none" style="stroke:var(--ink)" stroke-width="1.3" stroke-linecap="round" opacity="0.32"/>' +
-          // Coral bookmark ribbon emerging from center spine
           '<path d="M62 72V101L57 96.5L52 101V87" style="fill:var(--coral)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>' +
-          // Orbiting tiny idea sparks framing the crest
           '<use href="#i-spark" x="102" y="-6" width="16" height="16" style="color:var(--coral)"/>' +
           '<use href="#i-spark" x="4" y="14" width="14" height="14" style="color:var(--accent-ink)"/>' +
           '</g></g>';

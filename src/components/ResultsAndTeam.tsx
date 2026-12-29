@@ -147,9 +147,8 @@ export function ResultsAndTeam() {
             </div>
             <div className="shead__side">
               <p className="lead" data-reveal>
-                Ctrl+Data+Grow connects campuses with verified senior industry leaders.
-                Real mentor names, bios, and portraits will replace these editorial slots
-                once confirmed.
+                Ctrl+Data+Grow connects campuses with verified senior industry leaders. More
+                mentors will join the line as they are confirmed.
               </p>
             </div>
           </div>
@@ -159,7 +158,7 @@ export function ResultsAndTeam() {
           <div className="cdg-mentors-mobile-crest" aria-hidden="true">
             <span className="cdg-brain-badge">
               <img
-                src="/assets/aistudio/image_9cb3b229.png"
+                src="/images/mentors/mentorship-crest.webp"
                 alt=""
                 width={76}
                 height={77}
@@ -189,18 +188,46 @@ export function ResultsAndTeam() {
                       </span>
                       <span className="badge__kind">{m.kind}</span>
                     </div>
-                    <figure className="badge__photo">
-                      <div className="cdg-monogram">
-                        <MentorDomainWatermark id={m.id} />
-                        <span className="cdg-monogram__circle">{m.monogram}</span>
-                        <span className="cdg-monogram__hint">Photo pending</span>
-                      </div>
-                      <span className="badge__holo" title="Mentor verification slot">
-                        <svg aria-hidden="true">
-                          <use href="#i-check" />
-                        </svg>
-                      </span>
-                    </figure>
+                    <div className={m.ribbons ? 'badge__media badge__media--ribbons' : 'badge__media'}>
+                      <figure className="badge__photo">
+                        {m.photo ? (
+                          <img src={m.photo} alt={`Portrait of ${m.name}`} loading="lazy" />
+                        ) : (
+                          <div className="cdg-monogram">
+                            <MentorDomainWatermark id={m.id} />
+                            <span className="cdg-monogram__circle">{m.monogram}</span>
+                            <span className="cdg-monogram__hint">Photo pending</span>
+                          </div>
+                        )}
+                        <span className="badge__holo" title="Mentor verification slot">
+                          <svg aria-hidden="true">
+                            <use href="#i-check" />
+                          </svg>
+                        </span>
+                      </figure>
+                      {m.ribbons && (
+                        <ul className="ribbons" aria-label={`Achievements of ${m.name}`}>
+                          {m.ribbons.map((ribbon, i) => (
+                            <li
+                              key={ribbon.value}
+                              className="ribbon"
+                              style={
+                                {
+                                  '--satin': ribbon.colour,
+                                  '--i': i,
+                                  zIndex: m.ribbons!.length - i,
+                                } as CSSProperties
+                              }
+                            >
+                              <a href={ribbon.href} target="_blank" rel="noopener noreferrer">
+                                <strong>{ribbon.value}</strong> <span>{ribbon.label}</span>
+                                <span className="sr"> (opens in a new tab)</span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
                     <h3 className="badge__name">{m.name}</h3>
                     <p className="badge__role">{m.role}</p>
                     <ul className="badge__langs">

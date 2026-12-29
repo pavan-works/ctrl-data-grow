@@ -411,6 +411,13 @@ export const WAIT_SPARK_HEIGHTS = [
   '95%',
 ];
 
+export interface MentorRibbon {
+  value: string;
+  label: string;
+  href: string;
+  colour: string;
+}
+
 export interface MentorCard {
   cls: string;
   tone: string;
@@ -421,32 +428,61 @@ export interface MentorCard {
   role: string;
   tags: string[];
   id: string;
+  photo?: string;
+  ribbons?: MentorRibbon[];
 }
 
-// Placeholder editorial monogram cards — zero fabricated names or credentials (Constraint 4).
-// Replace directly with verified mentor profiles and real photographs once provided.
+// Verified mentors include portraits and achievement ribbons; entries without `photo` show editorial monograms.
 export const MENTORS: MentorCard[] = [
   {
     cls: 'badge badge--a',
     tone: 'var(--mint)',
     lan: 'var(--teal)',
-    kind: 'Systems',
-    monogram: 'DS',
-    name: 'Mentor Profile 01',
-    role: 'Distributed Systems · [Bio pending]',
-    tags: ['Architecture', 'Labs'],
+    kind: 'Founder',
+    monogram: 'JP',
+    name: 'Jagadeesh Pondara',
+    role: 'Founder & CEO',
+    tags: ['Mentorship', 'Student guidance'],
     id: 'CDG-M01',
+    photo: '/images/mentors/jagadeesh-pondara.webp',
+    ribbons: [
+      {
+        value: 'Top 4',
+        label: 'globally, Topmate 2026',
+        href: 'https://topmate.io/pondara_jagadeesh',
+        colour: '#e6bd55',
+      },
+      {
+        value: '20,000+',
+        label: 'LinkedIn followers',
+        href: 'https://www.linkedin.com/in/pondara-jagadeesh/',
+        colour: '#1d5f92',
+      },
+      {
+        value: '4.6M',
+        label: 'Quora views',
+        href: 'https://www.quora.com/profile/Pondara-Jagadeesh',
+        colour: '#a3453d',
+      },
+      {
+        value: '6+ years',
+        label: 'of experience',
+        href: 'https://www.linkedin.com/in/pondara-jagadeesh/',
+        colour: '#1c6a60',
+      },
+    ],
   },
   {
     cls: 'badge badge--b',
     tone: 'var(--sky)',
     lan: '#5a5f9e',
     kind: 'Agentic AI',
-    monogram: 'AI',
-    name: 'Mentor Profile 02',
-    role: 'AI & Agentic Workflows · [Bio pending]',
+    monogram: 'SP',
+    name: 'Solige Pullaiah',
+    role: 'AI Engineer & Mentor',
     tags: ['AI Systems', 'Talks'],
     id: 'CDG-M02',
+    photo: '/images/mentors/solige-pullaiah.webp',
   },
   {
     cls: 'badge badge--c',
